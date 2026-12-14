@@ -1,0 +1,144 @@
+/* ==========================================================================
+   SPEC-SHEET TECHNO POLISH LAYER (pf-*)
+   Layered cleanly on top of existing cyberpunk palette without overwriting it.
+   ========================================================================== */
+
+:root {
+    --pf-accent: var(--cp-turquoise, #19e3d0);
+    --pf-accent-2: var(--cp-purple, #9d4dff);
+    --pf-accent-gold: var(--cp-gold, #f2c14e);
+    --pf-accent-soft: color-mix(in srgb, var(--pf-accent) 12%, transparent);
+    --pf-accent-line: color-mix(in srgb, var(--pf-accent) 28%, transparent);
+    --pf-grid-line: color-mix(in srgb, var(--pf-accent) 7%, transparent);
+    --pf-panel-bg: color-mix(in srgb, #0b0618 82%, transparent);
+    --pf-panel-border: color-mix(in srgb, var(--pf-accent) 18%, transparent);
+    --pf-radius-card: 20px;
+    --pf-radius-pill: 999px;
+    --pf-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --pf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Global Blueprint Grid, Section Dividers & Spec Eyebrow Chips (5.8)
+   -------------------------------------------------------------------------- */
+main.page-body-content > section.section-padding,
+main.page-body-content > section#secret-desk {
+    position: relative;
+    border-top: 1px solid color-mix(in srgb, var(--pf-accent-2) 18%, transparent);
+    background-image:
+        linear-gradient(to right, var(--pf-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pf-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: top center;
+}
+
+.pf-section-marks {
+    position: absolute;
+    inset: 14px clamp(10px, 2vw, 24px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pf-section-marks::before,
+.pf-section-marks::after {
+    content: "+";
+    position: absolute;
+    top: 0;
+    font-family: var(--pf-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--pf-accent-line);
+    user-select: none;
+}
+
+.pf-section-marks::before { left: 0; }
+.pf-section-marks::after { right: 0; }
+
+.pf-spec-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0.82rem;
+    margin-bottom: 0.9rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-panel-border);
+    background: var(--pf-panel-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-family: var(--pf-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--cp-turquoise-soft, #7ff5e8);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.pf-spec-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pf-accent);
+    box-shadow: 0 0 8px var(--pf-accent);
+    flex-shrink: 0;
+}
+
+.pf-title-light {
+    font-weight: 300;
+    color: rgba(243, 238, 255, 0.86);
+}
+
+.pf-title-em {
+    font-style: italic;
+    font-weight: 800;
+    background: linear-gradient(120deg, #ffffff 0%, var(--pf-accent) 60%, var(--pf-accent-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.pf-mono-label {
+    font-family: var(--pf-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted, #8a7fa8);
+}
+
+/* Shared lightweight reveal utility (never overrides drones.js or scroll-reveal) */
+.pf-reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.45s var(--pf-ease), transform 0.45s var(--pf-ease);
+}
+
+.pf-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Consistent interactive transition & accessible focus ring */
+.pf-hud-btn,
+.pf-control-pill,
+.pf-footer-link-card,
+.pf-back-to-top {
+    transition: transform 0.2s var(--pf-ease), border-color 0.2s var(--pf-ease), background-color 0.2s var(--pf-ease), box-shadow 0.2s var(--pf-ease), color 0.2s var(--pf-ease);
+}
+
+.pf-hud-btn:focus-visible,
+.pf-control-pill:focus-visible,
+.pf-footer-link-card:focus-visible,
+.pf-back-to-top:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-reveal,
+    .pf-reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
