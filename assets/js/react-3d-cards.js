@@ -67,8 +67,8 @@
         handleMouseEnter(e) {
             this.isHovered = true;
             this.cachedRect = this.el.getBoundingClientRect();
-            this.targetTransZ = -12.0; // Inward tactile depression (matches footer pressure bending)
-            this.targetScale = 0.99;   // Elastic shock-absorber yield
+            this.targetTransZ = 0; // Stay on Z=0 plane to prevent 3D hit-test blinking
+            this.targetScale = 1.014;
             this.el.classList.add('card-3d-active');
             this.el.style.setProperty('transition', 'none', 'important');
             this.startLoop();
@@ -86,19 +86,18 @@
             const y = e.clientY - rect.top;
 
             // Normalized coordinates (-1 to 1) from card center
-            const normX = (x / rect.width) * 2 - 1;
-            const normY = (y / rect.height) * 2 - 1;
+            const normX = Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1));
+            const normY = Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1));
 
-            // Physical Inward Pressure Bending (Matches Footer Behavior: surface bends under cursor weight)
-            const MAX_TILT = 13.5;
-            this.targetRotX = normY * MAX_TILT;   // Top bends in when cursor is top, bottom bends in when cursor is bottom
-            this.targetRotY = -normX * MAX_TILT;  // Left bends in when cursor is left, right bends in when cursor is right
+            // Smooth flexible 3D tilt & directional shift without dropping behind hit-test plane
+            const MAX_TILT = 11.5;
+            this.targetRotX = -normY * MAX_TILT;
+            this.targetRotY = normX * MAX_TILT;
 
-            // Physical pressure depression into surface (-14px) and elastic compression
-            this.targetTransZ = -14.0;
-            this.targetScale = 0.988;
-            this.targetMoveX = normX * 2.5;
-            this.targetMoveY = normY * 2.5;
+            this.targetTransZ = 0;
+            this.targetScale = 1.014;
+            this.targetMoveX = normX * 4.0;
+            this.targetMoveY = normY * 3.0;
 
             // Specular Glare Coordinates
             const glareX = ((normX + 1) / 2 * 100).toFixed(1);
@@ -109,10 +108,18 @@
             this.startLoop();
         }
 
-        handleMouseLeave() {
+        handleMouseLeave(e) {
+            // Guard against spurious hit-test leaves while pointer is still well inside the card
+            if (e && typeof e.clientX === 'number' && this.cachedRect) {
+                const r = this.cachedRect;
+                const pad = 4;
+                if (e.clientX > r.left + pad && e.clientX < r.right - pad &&
+                    e.clientY > r.top + pad && e.clientY < r.bottom - pad) {
+                    return;
+                }
+            }
             this.isHovered = false;
             this.cachedRect = null;
-            // Smoothly settle back to flat resting geometry
             this.targetRotX = 0;
             this.targetRotY = 0;
             this.targetMoveX = 0;
@@ -142,26 +149,22 @@
             this.currentTransZ += (this.targetTransZ - this.currentTransZ) * lerp;
             this.currentScale += (this.targetScale - this.currentScale) * lerp;
 
-            // Apply 3D perspective pressure deformation to the container
-            this.el.style.transform = `perspective(1000px) translate3d(${this.currentMoveX.toFixed(1)}px, ${this.currentMoveY.toFixed(1)}px, ${this.currentTransZ.toFixed(1)}px) rotateX(${this.currentRotX.toFixed(2)}deg) rotateY(${this.currentRotY.toFixed(2)}deg) scale3d(${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)})`;
-
-            // Dynamic tactile depression shadow under pressure
-            if (this.isHovered || Math.abs(this.currentTransZ) > 0.6) {
-                const shadowX = (this.currentRotY * 1.2).toFixed(1);
-                const shadowY = (-this.currentRotX * 1.2 + 12).toFixed(1);
-                this.el.style.setProperty('box-shadow', `${shadowX}px ${shadowY}px 32px rgba(0, 0, 0, 0.78), 0 0 16px rgba(25, 227, 209, 0.20), inset 0 0 14px rgba(25, 227, 209, 0.08)`, 'important');
-            }
+            // Apply flexible 3D perspective deformation (with !important so scroll-reveal/drone rules cannot lock it)
+            const skewX = (-this.currentRotY * 0.14).toFixed(2);
+            const skewY = (this.currentRotX * 0.10).toFixed(2);
+            const tfVal = `perspective(950px) translate3d(${this.currentMoveX.toFixed(1)}px, ${this.currentMoveY.toFixed(1)}px, ${this.currentTransZ.toFixed(1)}px) rotateX(${this.currentRotX.toFixed(2)}deg) rotateY(${this.currentRotY.toFixed(2)}deg) skew(${skewX}deg, ${skewY}deg) scale3d(${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)}, 1)`;
+            this.el.style.setProperty('transform', tfVal, 'important');
 
             const isSettled = !this.isHovered &&
-                Math.abs(this.currentRotX) < 0.35 &&
-                Math.abs(this.currentRotY) < 0.35 &&
-                Math.abs(this.currentTransZ) < 0.6 &&
-                Math.abs(this.currentMoveX) < 0.4 &&
-                Math.abs(this.currentMoveY) < 0.4 &&
-                Math.abs(this.currentScale - 1.0) < 0.005;
+                Math.abs(this.currentRotX) < 0.25 &&
+                Math.abs(this.currentRotY) < 0.25 &&
+                Math.abs(this.currentTransZ) < 0.4 &&
+                Math.abs(this.currentMoveX) < 0.3 &&
+                Math.abs(this.currentMoveY) < 0.3 &&
+                Math.abs(this.currentScale - 1.0) < 0.004;
 
             if (isSettled) {
-                this.el.style.transform = '';
+                this.el.style.removeProperty('transform');
                 this.el.style.removeProperty('box-shadow');
                 this.el.style.removeProperty('transition');
                 this.animId = null;

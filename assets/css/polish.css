@@ -1133,3 +1133,43 @@ footer.pf-control-room {
         min-height: 44px;
     }
 }
+
+/* --------------------------------------------------------------------------
+   9. Card 3D Flex & Center-Hover Stability Safeguards
+   -------------------------------------------------------------------------- */
+/* Keep child 3D planes gentle so pointers never hit Z-gaps at card center */
+.react-3d-card .project-img-container,
+.react-3d-card .expertise-icon,
+.react-3d-card .cert-img-wrapper,
+.react-3d-card .terminal-header,
+.react-3d-card .project-details h3,
+.react-3d-card .project-title,
+.react-3d-card h3,
+.react-3d-card h4,
+.react-3d-card .hero-about-tile p,
+.react-3d-card .project-details p,
+.react-3d-card p,
+.react-3d-card .stat-label,
+.react-3d-card .badge,
+.react-3d-card .holo-sticker,
+.react-3d-card .torn-paper-sticker,
+.react-3d-card .project-link,
+.react-3d-card .view-cert-btn,
+.react-3d-card a.cert-link,
+.react-3d-card a.btn,
+.react-3d-card .project-footer {
+    transform: none !important;
+}
+
+/* Smooth transition when cards enter/leave hover without blinking */
+.react-3d-card,
+.project-card,
+.cert-card,
+.expertise-card {
+    transform-origin: center center !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease !important;
+}
+
+.react-3d-card.card-3d-active {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
