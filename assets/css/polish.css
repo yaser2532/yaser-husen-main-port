@@ -307,7 +307,7 @@ footer button.pf-back-to-top:hover * {
 }
 
 .pf-lens-alt-img {
-    filter: invert(0.92) hue-rotate(155deg) contrast(1.28) saturate(1.55) brightness(0.96);
+    filter: grayscale(1) contrast(1.45) brightness(0.84) sepia(1) hue-rotate(138deg) saturate(3.2);
 }
 
 .pf-lens-alt-layer.has-custom-alt .pf-lens-alt-img {
@@ -828,4 +828,343 @@ footer button.pf-back-to-top:hover * {
     font-family: var(--pf-mono);
     font-size: 0.72rem;
     font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   7. Navigation "Floating Pill Nav" (5.6)
+   -------------------------------------------------------------------------- */
+.pf-logo-sub {
+    display: inline-block;
+    margin-left: 0.45rem;
+    padding: 0.12rem 0.48rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-panel-border);
+    background: var(--pf-accent-soft);
+    font-family: var(--pf-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--pf-accent);
+    vertical-align: middle;
+}
+
+@media (min-width: 60.01rem) {
+    #navbar {
+        top: 0.8rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(82rem, calc(100vw - 2rem));
+        border-radius: var(--pf-radius-pill);
+        background: var(--pf-panel-bg);
+        border: 1px solid var(--pf-panel-border);
+        border-bottom: 1px solid var(--pf-panel-border);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 22px color-mix(in srgb, var(--pf-accent) 8%, transparent);
+        padding: 0.42rem 0.5rem;
+    }
+
+    #navbar.scrolled {
+        padding: 0.35rem 0.5rem;
+        background-color: rgba(7, 5, 16, 0.92);
+        border-color: var(--pf-accent-line);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 26px color-mix(in srgb, var(--pf-accent) 16%, transparent);
+    }
+
+    #navbar .nav-container {
+        padding: 0 1rem;
+    }
+
+    #navbar .nav-links {
+        gap: clamp(0.2rem, 0.7vw, 0.65rem);
+    }
+
+    #navbar .nav-links > li.mobile-only-action {
+        display: none !important;
+    }
+
+    #navbar .nav-links a {
+        white-space: nowrap;
+    }
+
+    #navbar .nav-links > li:not(.mobile-only-action) + li:not(.mobile-only-action)::before {
+        content: "·";
+        color: var(--pf-accent-line);
+        font-family: var(--pf-mono);
+        font-size: 0.85rem;
+        margin-right: clamp(0.15rem, 0.5vw, 0.5rem);
+        align-self: center;
+        user-select: none;
+    }
+}
+
+@media (max-width: 30rem) {
+    .pf-logo-sub {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer "Dark Control Room" (5.7)
+   -------------------------------------------------------------------------- */
+footer.pf-control-room {
+    padding: 3.5rem 0 2.5rem !important;
+    border-top: 1px solid var(--pf-panel-border);
+    background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--pf-accent) 12%, transparent), transparent 48%),
+                radial-gradient(circle at 18% 80%, color-mix(in srgb, var(--pf-accent-2) 14%, transparent), transparent 52%),
+                rgba(4, 2, 10, 0.96) !important;
+    background-image:
+        linear-gradient(to right, var(--pf-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pf-grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--pf-accent) 12%, transparent), transparent 48%),
+        radial-gradient(circle at 18% 80%, color-mix(in srgb, var(--pf-accent-2) 14%, transparent), transparent 52%) !important;
+    background-size: 40px 40px, 40px 40px, auto, auto !important;
+}
+
+.pf-cr-panel {
+    border-radius: var(--pf-radius-card);
+    border: 1px solid var(--pf-panel-border);
+    background: rgba(7, 4, 16, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.pf-cr-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+}
+
+.pf-cr-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.pf-cr-brand-top {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.pf-cr-tagline {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-secondary, #cfc6e6);
+}
+
+.pf-cr-brand .dock-status-indicator {
+    align-self: flex-start;
+    padding: 0.35rem 0.8rem;
+}
+
+.pf-cr-telemetry {
+    padding: 1.1rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid var(--pf-accent-line);
+    background: linear-gradient(155deg, rgba(16, 10, 32, 0.9), rgba(6, 3, 14, 0.95));
+    box-shadow: 0 0 26px color-mix(in srgb, var(--pf-accent) 10%, transparent);
+}
+
+.pf-cr-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pf-cr-hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.35rem 0 0.75rem;
+    border-bottom: 1px solid var(--pf-panel-border);
+}
+
+.pf-cr-stat-val {
+    font-family: var(--pf-mono);
+    font-size: clamp(1.85rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--pf-accent);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--pf-accent) 36%, transparent);
+}
+
+.pf-cr-kv {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pf-cr-kv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--pf-mono);
+    font-size: 0.74rem;
+}
+
+.pf-cr-kv-row dt {
+    color: var(--text-muted, #8a7fa8);
+}
+
+.pf-cr-kv-row dd {
+    margin: 0;
+    font-weight: 700;
+    color: var(--pf-accent-gold);
+}
+
+.pf-cr-col-title {
+    color: var(--pf-accent);
+    margin-bottom: 0.15rem;
+}
+
+.pf-cr-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.pf-cr-nav-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 36px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary, #cfc6e6);
+    border-radius: 8px;
+    padding: 0.25rem 0.45rem;
+}
+
+.pf-cr-nav-list a:hover {
+    color: #ffffff;
+    background: var(--pf-accent-soft);
+    transform: translateX(3px);
+}
+
+.pf-cr-num {
+    font-family: var(--pf-mono);
+    font-size: 0.72rem;
+    color: var(--pf-accent);
+}
+
+.pf-cr-links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.pf-footer-link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--pf-panel-border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary, #f3eeff);
+}
+
+.pf-footer-link-card:hover {
+    border-color: var(--pf-accent);
+    background: var(--pf-accent-soft);
+    transform: translateY(-2px);
+}
+
+.pf-footer-link-card > i:first-child {
+    font-size: 1rem;
+    color: var(--pf-accent);
+    width: 1.25rem;
+    text-align: center;
+}
+
+.pf-link-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pf-link-meta strong {
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.pf-link-meta small {
+    font-family: var(--pf-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted, #8a7fa8);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pf-link-arr {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--text-muted, #8a7fa8);
+}
+
+.pf-cr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+}
+
+.pf-cr-actions .dock-btn {
+    min-height: 44px;
+}
+
+.pf-cr-bottom {
+    margin-top: 1.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--pf-panel-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.pf-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-accent-line);
+    background: var(--pf-accent-soft);
+    color: var(--pf-accent);
+    font-family: var(--pf-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+@media (max-width: 64rem) {
+    .pf-cr-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 48rem) {
+    .pf-cr-grid {
+        grid-template-columns: 1fr;
+    }
+    .pf-cr-brand { order: 1; }
+    .pf-cr-telemetry { order: 2; }
+    .pf-cr-nav { order: 3; }
+    .pf-cr-channels { order: 4; }
+    .pf-cr-nav-list a {
+        min-height: 44px;
+    }
 }

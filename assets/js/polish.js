@@ -334,12 +334,46 @@
     }
 
     function initReducedMotionStats() {
-        if (!reducedMotion) return;
-        document.querySelectorAll('#about-me .stat-number[data-target]').forEach((stat) => {
-            const target = parseInt(stat.getAttribute('data-target'), 10);
-            if (!isNaN(target)) {
-                stat.textContent = target > 90 ? `${target}%` : `${target}+`;
-            }
+        const statsRow = document.querySelector('#about-me .stats-row');
+        if (!statsRow) return;
+
+        const finishInstant = () => {
+            statsRow.querySelectorAll('.stat-number[data-target]').forEach((stat) => {
+                const target = parseInt(stat.getAttribute('data-target'), 10);
+                if (!isNaN(target)) {
+                    stat.textContent = target > 90 ? `${target}%` : `${target}+`;
+                }
+            });
+        };
+
+        if (reducedMotion) {
+            finishInstant();
+            return;
+        }
+
+        if (window.IntersectionObserver && typeof window.animateCounters === 'function') {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        window.animateCounters();
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.25 });
+            obs.observe(statsRow);
+        } else {
+            finishInstant();
+        }
+    }
+
+    function initBackToTop() {
+        const btn = document.getElementById('pf-back-to-top');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: reducedMotion ? 'auto' : 'smooth'
+            });
         });
     }
 
@@ -348,6 +382,7 @@
         initHeroLens();
         initMarqueeConsole();
         initReducedMotionStats();
+        initBackToTop();
     }
 
     if (document.readyState === 'loading') {
