@@ -246,6 +246,12 @@
 
         <canvas id="cosmic-canvas"></canvas>
 
+        <div id="pf-starfield-layer" class="pf-starfield-layer" aria-hidden="true">
+            <div class="pf-star-plane pf-stars-far"></div>
+            <div class="pf-star-plane pf-stars-mid"></div>
+            <div class="pf-star-plane pf-stars-near"></div>
+        </div>
+
 
 
     </div>
@@ -492,7 +498,6 @@
 
             <div class="pf-lens-stage" id="pf-hero-lens-stage" data-lens-active="false" tabindex="0" role="region" aria-label="Interactive dual-layer portrait preview. Move pointer, touch drag, or press Enter to toggle lens lock.">
                 <div class="pf-lens-aura" aria-hidden="true"></div>
-                <div class="pf-lens-grid" aria-hidden="true"></div>
                 <span class="pf-tick pf-tick-tl" aria-hidden="true"></span>
                 <span class="pf-tick pf-tick-tr" aria-hidden="true"></span>
                 <span class="pf-tick pf-tick-bl" aria-hidden="true"></span>
@@ -2225,11 +2230,12 @@
 
 
 
-                <!-- Certificate 1 -->
-
-
-
                 <div class="cert-card glass-card scroll-reveal fade-up">
+                    <span class="pf-card-top-bar" aria-hidden="true"></span>
+                    <div class="pf-cert-head">
+                        <span class="pf-stage-num">CERT // 01</span>
+                        <span class="pf-cert-verified"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> VERIFIED</span>
+                    </div>
 
 
 
@@ -2259,21 +2265,22 @@
 
                         <p>Issued: Nov 2025 | Google Cloud</p>
 
-
-
                     </div>
-
-
+                    <div class="pf-cert-foot">
+                        <span class="pf-mini-chip">GOOGLE CLOUD</span>
+                        <span class="pf-stage-cta">INSPECT <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                    </div>
 
                 </div>
 
-
-
                 <!-- Certificate 2 -->
 
-
-
                 <div class="cert-card glass-card scroll-reveal fade-up">
+                    <span class="pf-card-top-bar" aria-hidden="true"></span>
+                    <div class="pf-cert-head">
+                        <span class="pf-stage-num">CERT // 02</span>
+                        <span class="pf-cert-verified"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> VERIFIED</span>
+                    </div>
 
 
 
@@ -2303,21 +2310,22 @@
 
                         <p>Issued: Nov 2025 | Google Cloud</p>
 
-
-
                     </div>
-
-
+                    <div class="pf-cert-foot">
+                        <span class="pf-mini-chip">VERTEX AI</span>
+                        <span class="pf-stage-cta">INSPECT <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                    </div>
 
                 </div>
 
-
-
                 <!-- Certificate 3 -->
 
-
-
                 <div class="cert-card glass-card scroll-reveal fade-up">
+                    <span class="pf-card-top-bar" aria-hidden="true"></span>
+                    <div class="pf-cert-head">
+                        <span class="pf-stage-num">CERT // 03</span>
+                        <span class="pf-cert-verified"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> VERIFIED</span>
+                    </div>
 
 
 
@@ -2343,21 +2351,22 @@
 
                         <p>Issued: Nov 2025 | Google Cloud</p>
 
-
-
                     </div>
-
-
+                    <div class="pf-cert-foot">
+                        <span class="pf-mini-chip">AI AGENTS</span>
+                        <span class="pf-stage-cta">INSPECT <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                    </div>
 
                 </div>
 
-
-
                 <!-- Certificate 4 -->
 
-
-
                 <div class="cert-card glass-card scroll-reveal fade-up">
+                    <span class="pf-card-top-bar" aria-hidden="true"></span>
+                    <div class="pf-cert-head">
+                        <span class="pf-stage-num">CERT // 04</span>
+                        <span class="pf-cert-verified"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> VERIFIED</span>
+                    </div>
 
 
 
@@ -2383,11 +2392,11 @@
 
                         <p>Issued: Jun 2026 | TechAcademy</p>
 
-
-
                     </div>
-
-
+                    <div class="pf-cert-foot">
+                        <span class="pf-mini-chip">PYTHON · DATA</span>
+                        <span class="pf-stage-cta">INSPECT <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                    </div>
 
                 </div>
 
@@ -2541,76 +2550,104 @@
 
 
 
-        <footer id="contact" class="cyber-dock-footer">
+    <footer id="contact" class="cyber-dock-footer pf-control-room">
 
         <div class="container">
 
-            <div class="cyber-dock-bar glass-card">
+            <div class="pf-cr-panel cyber-dock-bar glass-card">
 
-                <!-- Left: Brand, Live Status & Copyright -->
+                <div class="pf-cr-grid">
 
-                <div class="dock-brand-col">
+                    <!-- 1. Brand Block -->
+                    <div class="pf-cr-col pf-cr-brand">
+                        <div class="pf-cr-brand-top">
+                            <span class="dock-logo">YH<span class="dock-dot">.</span></span>
+                            <span class="pf-mini-chip">CYBER DOCK // CONTROL</span>
+                        </div>
+                        <p class="pf-cr-tagline">Bridging data science and artificial intelligence to build modern, high-velocity solutions.</p>
+                        <span class="dock-status-indicator" title="Systems Active">
+                            <span class="pulse-dot"></span>
+                            <span class="dock-status-label">OPEN FOR AI OPS</span>
+                        </span>
+                    </div>
 
-                    <span class="dock-logo">YH<span class="dock-dot">.</span></span>
+                    <!-- 2. Verified Performance Panel -->
+                    <div class="pf-cr-col pf-cr-telemetry" aria-label="Verified portfolio metrics">
+                        <div class="pf-cr-panel-head">
+                            <span class="pf-mono-label pf-accent-text">VERIFIED METRICS</span>
+                            <span class="pf-spec-dot" aria-hidden="true"></span>
+                        </div>
+                        <div class="pf-cr-hero-stat">
+                            <span class="pf-cr-stat-val">99%</span>
+                            <span class="pf-mono-label">LIGHTHOUSE UX SCORE</span>
+                        </div>
+                        <dl class="pf-cr-kv">
+                            <div class="pf-cr-kv-row">
+                                <dt>SQL QUERIES</dt>
+                                <dd>45+</dd>
+                            </div>
+                            <div class="pf-cr-kv-row">
+                                <dt>AI AGENTS BUILT</dt>
+                                <dd>25+</dd>
+                            </div>
+                        </dl>
+                    </div>
 
-                    <span class="dock-status-indicator" title="Systems Active">
+                    <!-- 3. Numbered Navigation Column -->
+                    <nav class="pf-cr-col pf-cr-nav" aria-label="Footer navigation">
+                        <h3 class="pf-mono-label pf-cr-col-title">NAVIGATION</h3>
+                        <ul class="pf-cr-nav-list">
+                            <li><a href="#home"><span class="pf-cr-num">/01</span> Home</a></li>
+                            <li><a href="#profile-expertise"><span class="pf-cr-num">/02</span> Expertise</a></li>
+                            <li><a href="#about-me"><span class="pf-cr-num">/03</span> About</a></li>
+                            <li><a href="#projects"><span class="pf-cr-num">/04</span> Projects</a></li>
+                            <li><a href="#creative-lab"><span class="pf-cr-num">/05</span> Creative Lab</a></li>
+                            <li><a href="#certificates"><span class="pf-cr-num">/06</span> Certificates</a></li>
+                            <li><a href="#contact"><span class="pf-cr-num">/07</span> Contact</a></li>
+                        </ul>
+                    </nav>
 
-                        <span class="pulse-dot"></span>
+                    <!-- 4. Profiles & Actions Column -->
+                    <div class="pf-cr-col pf-cr-channels">
+                        <h3 class="pf-mono-label pf-cr-col-title">CHANNELS &amp; OPS</h3>
+                        <div class="pf-cr-links-grid">
+                            <a href="https://github.com/yhusen336" target="_blank" rel="noopener noreferrer" class="pf-footer-link-card" aria-label="GitHub">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span class="pf-link-meta"><strong>GitHub</strong><small>Code &amp; Repos</small></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square pf-link-arr" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/yaser-husen-7a7019253/" target="_blank" rel="noopener noreferrer" class="pf-footer-link-card" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                <span class="pf-link-meta"><strong>LinkedIn</strong><small>Professional Profile</small></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square pf-link-arr" aria-hidden="true"></i>
+                            </a>
+                            <a href="mailto:yhusen336@gmail.com" class="pf-footer-link-card" aria-label="Direct Email">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                <span class="pf-link-meta"><strong>Direct Email</strong><small>yhusen336@gmail.com</small></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square pf-link-arr" aria-hidden="true"></i>
+                            </a>
+                        </div>
 
-                        <span class="dock-status-label">OPEN FOR AI OPS</span>
+                        <div class="dock-actions-col pf-cr-actions">
+                            <a href="assets/docs/Yaser_Husen_Resume.pdf" download="Yaser_Husen_Resume.pdf" class="dock-btn dock-btn-resume" id="footer-resume-btn" title="Download Resume (PDF)">
+                                <i class="fa-solid fa-file-arrow-down"></i> <span>Resume</span>
+                            </a>
+                            <button class="dock-btn dock-btn-ai" id="nano-chat-trigger-btn" title="Chat with My AI Assistant">
+                                <i class="fa-solid fa-robot"></i> <span>Chat with AI</span>
+                            </button>
+                            <button class="dock-btn dock-btn-contact" id="contact-trigger-btn" title="Contact Me Directly">
+                                <i class="fa-solid fa-paper-plane"></i> <span>Contact</span>
+                            </button>
+                        </div>
+                    </div>
 
-                    </span>
+                </div>
 
+                <div class="pf-cr-bottom">
                     <span class="dock-copy">&copy; 2026 Yaser Husen</span>
-
-                </div>
-
-                <!-- Center: Compact Social Links -->
-
-                <div class="dock-social-col">
-
-                    <a href="https://github.com/yhusen336" target="_blank" rel="noopener noreferrer" class="dock-icon-btn" title="GitHub" aria-label="GitHub">
-
-                        <i class="fa-brands fa-github"></i>
-
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/yaser-husen-7a7019253/" target="_blank" rel="noopener noreferrer" class="dock-icon-btn" title="LinkedIn" aria-label="LinkedIn">
-
-                        <i class="fa-brands fa-linkedin-in"></i>
-
-                    </a>
-
-                    <a href="mailto:yhusen336@gmail.com" class="dock-icon-btn" title="Direct Email" aria-label="Direct Email">
-
-                        <i class="fa-solid fa-envelope"></i>
-
-                    </a>
-
-                </div>
-
-                <!-- Right: Action Buttons -->
-
-                <div class="dock-actions-col">
-
-                    <a href="assets/docs/Yaser_Husen_Resume.pdf" download="Yaser_Husen_Resume.pdf" class="dock-btn dock-btn-resume" id="footer-resume-btn" title="Download Resume (PDF)">
-
-                        <i class="fa-solid fa-file-arrow-down"></i> <span>Resume</span>
-
-                    </a>
-
-                    <button class="dock-btn dock-btn-ai" id="nano-chat-trigger-btn" title="Chat with My AI Assistant">
-
-                        <i class="fa-solid fa-robot"></i> <span>Chat with AI</span>
-
+                    <button type="button" class="pf-back-to-top" id="pf-back-to-top" aria-label="Scroll back to top">
+                        <span>BACK TO TOP</span> <span aria-hidden="true">↑</span>
                     </button>
-
-                    <button class="dock-btn dock-btn-contact" id="contact-trigger-btn" title="Contact Me Directly">
-
-                        <i class="fa-solid fa-paper-plane"></i> <span>Contact</span>
-
-                    </button>
-
                 </div>
 
             </div>

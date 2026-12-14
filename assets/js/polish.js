@@ -1,6 +1,6 @@
 /**
- * POLISH.JS — Spec-Sheet Techno Hero Lens & Stats Safeguard
- * Lightweight vanilla JS (IntersectionObserver + rAF) with full reduced-motion & touch guards.
+ * POLISH.JS — Lightweight 3D Starfield Layer, Hero Lens, Stats & Back-to-Top
+ * Zero external dependencies, single passive rAF updates, full reduced-motion & touch guards.
  */
 (function () {
     'use strict';
@@ -12,7 +12,96 @@
     const isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     /* ----------------------------------------------------------------------
-       1. Hero "Lens + Reveal" Controller
+       1. Lightweight 2nd-Layer 3D Distant Starfield (3 DOM nodes, CSS box-shadow)
+       ---------------------------------------------------------------------- */
+    function initStarfieldLayer() {
+        const container = document.getElementById('cosmic-bg-container');
+        const farEl = document.querySelector('.pf-stars-far');
+        const midEl = document.querySelector('.pf-stars-mid');
+        const nearEl = document.querySelector('.pf-stars-near');
+        if (!container || !farEl || !midEl || !nearEl) return;
+
+        // Deterministic loose opaque distant star distribution across viewport
+        const PALETTE = [
+            'rgba(255, 255, 255, 0.92)',
+            'rgba(243, 238, 255, 0.85)',
+            'rgba(127, 245, 232, 0.85)',
+            'rgba(242, 193, 78, 0.78)',
+            'rgba(186, 148, 255, 0.80)'
+        ];
+
+        function makeShadows(count, seedOffset, maxSpread) {
+            const w = Math.max(window.innerWidth, 1280);
+            const h = Math.max(window.innerHeight, 900);
+            const shadows = [];
+            for (let i = 0; i < count; i++) {
+                // Quasi-random Halton/golden-ratio scatter so stars feel natural and loose
+                const idx = i + seedOffset;
+                const x = Math.round(((idx * 0.61803398875) % 1) * w);
+                const y = Math.round(((idx * 0.38196601125 + Math.sin(idx * 12.9898) * 0.5) % 1 + 1) % 1 * h);
+                const color = PALETTE[idx % PALETTE.length];
+                const spread = maxSpread ? ` 0 ${maxSpread}px` : '';
+                shadows.push(`${x}px ${y}px${spread} ${color}`);
+            }
+            return shadows.join(', ');
+        }
+
+        function applyStars() {
+            farEl.style.boxShadow = makeShadows(42, 11, 0);
+            midEl.style.boxShadow = makeShadows(26, 97, 0);
+            nearEl.style.boxShadow = makeShadows(14, 211, 0.5);
+        }
+
+        applyStars();
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(applyStars, 250);
+        }, { passive: true });
+
+        if (reducedMotion) return;
+
+        // Lightweight depth parallax driven by CSS vars in a single coalesced rAF
+        let targetPX = 0, targetPY = 0, targetSY = window.scrollY || 0;
+        let dirty = false;
+        let rafPending = false;
+
+        function commitParallax() {
+            rafPending = false;
+            if (!dirty || document.hidden) return;
+            dirty = false;
+            container.style.setProperty('--pf-px', `${targetPX.toFixed(1)}px`);
+            container.style.setProperty('--pf-py', `${targetPY.toFixed(1)}px`);
+            container.style.setProperty('--pf-sy', `${targetSY.toFixed(1)}px`);
+        }
+
+        function requestCommit() {
+            dirty = true;
+            if (!rafPending && !document.hidden) {
+                rafPending = true;
+                requestAnimationFrame(commitParallax);
+            }
+        }
+
+        if (isFinePointer) {
+            window.addEventListener('pointermove', (e) => {
+                const nx = (e.clientX / window.innerWidth) * 2 - 1;
+                const ny = (e.clientY / window.innerHeight) * 2 - 1;
+                targetPX = -nx * 14;
+                targetPY = -ny * 10;
+                requestCommit();
+            }, { passive: true });
+        }
+
+        window.addEventListener('scroll', () => {
+            targetSY = window.scrollY || window.pageYOffset || 0;
+            requestCommit();
+        }, { passive: true });
+    }
+
+    /* ----------------------------------------------------------------------
+       2. Hero "Lens + Reveal" Controller
        ---------------------------------------------------------------------- */
     function initHeroLens() {
         const stage = document.getElementById('pf-hero-lens-stage');
@@ -52,8 +141,8 @@
 
         let stageVisible = true;
         let active = false;
-        let curX = 0.5, curY = 0.45, curR = 0;
-        let targetX = 0.5, targetY = 0.45, targetR = 0;
+        let curX = 0.5, curY = 0.42, curR = 0;
+        let targetX = 0.5, targetY = 0.42, targetR = 0;
         let rafId = null;
 
         function updateHUD() {
@@ -161,7 +250,6 @@
         stage.addEventListener('pointerup', onPointerEnd);
         stage.addEventListener('pointercancel', onPointerEnd);
 
-        // Keyboard accessibility: Enter / Space toggles center scan lock
         stage.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -170,7 +258,7 @@
                 active = pinned;
                 if (pinned) {
                     targetX = 0.5;
-                    targetY = 0.45;
+                    targetY = 0.42;
                     targetR = SIZES[sizeIdx].radius;
                 } else {
                     targetR = 0;
@@ -219,7 +307,7 @@
         }
 
         updateHUD();
-        applyVars(0.5, 0.45, 0);
+        applyVars(0.5, 0.42, 0);
 
         window.addEventListener('pagehide', () => {
             stopLoop();
@@ -229,7 +317,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       2. Stats Count-Up Safeguard (#about-me .stats-row)
+       3. Stats Count-Up Safeguard (#about-me .stats-row)
        ---------------------------------------------------------------------- */
     function initStatsCounterFallback() {
         const statsRow = document.querySelector('#about-me .stats-row');
@@ -264,9 +352,27 @@
         }
     }
 
+    /* ----------------------------------------------------------------------
+       4. Footer Back-to-Top Smooth Scroll
+       ---------------------------------------------------------------------- */
+    function initBackToTop() {
+        const btn = document.getElementById('pf-back-to-top');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const behavior = reducedMotion ? 'auto' : 'smooth';
+            const homeEl = document.getElementById('home');
+            if (homeEl && typeof homeEl.scrollIntoView === 'function') {
+                homeEl.scrollIntoView({ behavior });
+            }
+            window.scrollTo({ top: 0, behavior });
+        });
+    }
+
     function initAll() {
+        initStarfieldLayer();
         initHeroLens();
         initStatsCounterFallback();
+        initBackToTop();
     }
 
     if (document.readyState === 'loading') {
