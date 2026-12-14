@@ -142,3 +142,272 @@ main.page-body-content > section#secret-desk {
         transition: none !important;
     }
 }
+
+/* --------------------------------------------------------------------------
+   2. Hero "Lens + Reveal" Layout & HUD (5.1)
+   -------------------------------------------------------------------------- */
+.pf-hero-shell {
+    width: 100%;
+    max-width: 82rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 4vw, 3.75rem);
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.pf-hero-shell > .header-content {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.pf-hero-lens-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 24.5rem;
+    margin-left: auto;
+    min-width: 0;
+}
+
+.pf-hero-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pf-hud-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-panel-border);
+    background: var(--pf-panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-primary, #f3eeff);
+    font-family: var(--pf-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.pf-hud-btn[aria-pressed="false"] .pf-spec-dot {
+    background: var(--text-muted, #8a7fa8);
+    box-shadow: none;
+}
+
+#home .pf-hero-hud button.pf-hud-btn:hover,
+.pf-control-bar button.pf-control-pill:hover,
+footer button.pf-back-to-top:hover {
+    background: color-mix(in srgb, var(--pf-accent) 18%, #0d071c) !important;
+    border-color: var(--pf-accent) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--pf-accent) 32%, transparent) !important;
+    transform: translateY(-1px) !important;
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+#home .pf-hero-hud button.pf-hud-btn:hover *,
+.pf-control-bar button.pf-control-pill:hover *,
+footer button.pf-back-to-top:hover * {
+    color: #ffffff !important;
+}
+
+.pf-hud-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px dashed var(--pf-accent-line);
+    background: color-mix(in srgb, var(--pf-accent) 9%, transparent);
+    color: var(--cp-turquoise-soft, #7ff5e8);
+    font-family: var(--pf-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-left: auto;
+}
+
+.pf-lens-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.35;
+    border-radius: var(--pf-radius-card);
+    border: 1px solid var(--pf-panel-border);
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--pf-accent-2) 18%, #090514) 0%, #05030a 82%);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 0 24px color-mix(in srgb, var(--pf-accent) 10%, transparent);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    --lx: 50%;
+    --ly: 48%;
+    --lr: 0px;
+}
+
+.pf-lens-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--pf-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pf-grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Corner registration ticks */
+.pf-tick {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 6;
+}
+.pf-tick-tl { top: 10px; left: 10px; border-top: 2px solid var(--pf-accent); border-left: 2px solid var(--pf-accent); }
+.pf-tick-tr { top: 10px; right: 10px; border-top: 2px solid var(--pf-accent); border-right: 2px solid var(--pf-accent); }
+.pf-tick-bl { bottom: 38px; left: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-left: 2px solid var(--pf-accent-gold); }
+.pf-tick-br { bottom: 38px; right: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-right: 2px solid var(--pf-accent-gold); }
+
+.pf-lens-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: calc(100% - 32px);
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    pointer-events: none;
+}
+
+.pf-lens-base {
+    z-index: 2;
+    filter: contrast(1.06) saturate(1.04);
+}
+
+.pf-lens-alt-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    clip-path: circle(var(--lr) at var(--lx) var(--ly));
+    -webkit-clip-path: circle(var(--lr) at var(--lx) var(--ly));
+    background: #05030c;
+}
+
+.pf-lens-alt-img {
+    filter: invert(0.92) hue-rotate(155deg) contrast(1.28) saturate(1.55) brightness(0.96);
+}
+
+.pf-lens-alt-layer.has-custom-alt .pf-lens-alt-img {
+    filter: none;
+}
+
+.pf-lens-alt-wireframe {
+    position: absolute;
+    inset: 0;
+    bottom: 32px;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(25, 227, 208, 0.13) 0px, rgba(25, 227, 208, 0.13) 1px, transparent 1px, transparent 5px),
+        radial-gradient(circle at 50% 45%, rgba(25, 227, 208, 0.14), rgba(157, 77, 255, 0.22));
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.pf-lens-ring {
+    position: absolute;
+    left: var(--lx);
+    top: var(--ly);
+    width: calc(var(--lr) * 2);
+    height: calc(var(--lr) * 2);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1.5px solid var(--pf-accent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--pf-accent) 45%, transparent), inset 0 0 14px color-mix(in srgb, var(--pf-accent) 22%, transparent);
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 0.2s var(--pf-ease);
+}
+
+.pf-lens-stage[data-lens-active="true"] .pf-lens-ring {
+    opacity: 1;
+}
+
+.pf-lens-ring-tick {
+    position: absolute;
+    background: var(--pf-accent-gold);
+}
+.pf-rt-n, .pf-rt-s { width: 2px; height: 8px; left: 50%; transform: translateX(-50%); }
+.pf-rt-n { top: -4px; }
+.pf-rt-s { bottom: -4px; }
+.pf-rt-e, .pf-rt-w { height: 2px; width: 8px; top: 50%; transform: translateY(-50%); }
+.pf-rt-e { right: -4px; }
+.pf-rt-w { left: -4px; }
+
+.pf-lens-ring-tag {
+    position: absolute;
+    top: -1.45rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(5, 3, 10, 0.88);
+    border: 1px solid var(--pf-accent-line);
+    color: var(--pf-accent);
+    font-family: var(--pf-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.pf-lens-footer-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 32px;
+    padding: 0 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6, 3, 14, 0.92);
+    border-top: 1px solid var(--pf-panel-border);
+    z-index: 6;
+}
+
+.pf-accent-text {
+    color: var(--pf-accent);
+}
+
+@media (max-width: 60rem) {
+    .pf-hero-shell {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .pf-hero-lens-wrap {
+        margin-left: 0;
+        max-width: 22rem;
+    }
+}
+
+@media (max-width: 30rem) {
+    .pf-hero-lens-wrap {
+        max-width: 100%;
+    }
+    .pf-hud-chip {
+        margin-left: 0;
+    }
+}
