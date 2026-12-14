@@ -1188,47 +1188,47 @@
                 const pullElapsed = now - m.pullStartedAt;
                 const progress = Math.min(1.0, pullElapsed / m.pullDuration);
 
-                // Distinct 3D Kinetic Assembly Per Element Type (Cinematic Gen-Z Physics)
+                // Distinct 3D Kinetic Assembly Per Element Type (Sub-pixel Smooth Physics)
                 if (item.type === 'title') {
                     // Titles: 3D Scanline laser sweep with chromatic holographic emergence
                     const easeP = easeOutQuart(progress);
-                    const offsetY = Math.round(24 * (1 - easeP));
-                    const rotX = (8 * (1 - easeP)).toFixed(1);
-                    const zDepth = Math.round(-30 * (1 - easeP));
+                    const offsetY = (22 * (1 - easeP)).toFixed(1);
+                    const rotX = (7.5 * (1 - easeP)).toFixed(2);
+                    const zDepth = (-28 * (1 - easeP)).toFixed(1);
                     item.el.style.transform = `perspective(900px) translate3d(0, ${offsetY}px, ${zDepth}px) rotateX(${rotX}deg)`;
                     item.el.style.opacity = Math.min(1.0, 0.2 + easeP * 0.8).toFixed(3);
-                    item.el.style.clipPath = `polygon(0 0, ${Math.round(easeP * 100)}% 0, ${Math.round(easeP * 100)}% 100%, 0 100%)`;
+                    item.el.style.clipPath = `polygon(0 0, ${(easeP * 100).toFixed(1)}% 0, ${(easeP * 100).toFixed(1)}% 100%, 0 100%)`;
                     item.el.classList.add('drone-scanline-active');
                 } else if (item.type === 'paragraph') {
                     // Paragraphs: smooth progressive unfurl with upward glide
                     const easeP = easeOutQuart(progress);
-                    const offsetY = Math.round(18 * (1 - easeP));
+                    const offsetY = (16 * (1 - easeP)).toFixed(1);
                     item.el.style.transform = `translate3d(0, ${offsetY}px, 0)`;
                     item.el.style.opacity = easeP.toFixed(3);
-                    item.el.style.clipPath = `polygon(0 0, ${Math.round(easeP * 100)}% 0, ${Math.round(easeP * 100)}% 100%, 0 100%)`;
+                    item.el.style.clipPath = `polygon(0 0, ${(easeP * 100).toFixed(1)}% 0, ${(easeP * 100).toFixed(1)}% 100%, 0 100%)`;
                 } else if (item.type === 'card') {
                     // Cards: Authentic 3D Gen-Z holographic corner pull-out with depth and spring
                     const springEase = easeOutBack(progress);
                     const easeP = easeOutQuart(progress);
-                    const zDepth = Math.round(-65 * (1 - easeP));
-                    const rotX = (10 * (1 - easeP)).toFixed(2);
-                    const offsetY = Math.round(36 * (1 - progress) - (progress < 0.85 ? 4 * Math.sin(progress * Math.PI) : 0));
-                    const scale = (0.95 + 0.05 * springEase).toFixed(3);
+                    const zDepth = (-54 * (1 - easeP)).toFixed(1);
+                    const rotX = (8.5 * (1 - easeP)).toFixed(2);
+                    const offsetY = (30 * (1 - easeP)).toFixed(1);
+                    const scale = (0.955 + 0.045 * springEase).toFixed(3);
                     item.el.style.transform = `perspective(1000px) translate3d(0, ${offsetY}px, ${zDepth}px) rotateX(${rotX}deg) scale(${scale})`;
-                    item.el.style.opacity = Math.min(1.0, 0.2 + progress * 0.8).toFixed(3);
+                    item.el.style.opacity = Math.min(1.0, 0.2 + easeP * 0.8).toFixed(3);
                 } else if (item.type === 'button') {
                     // Buttons: 3D forward pop-up snap
                     const easeP = easeOutQuart(progress);
-                    const offsetY = Math.round(12 * (1 - easeP));
-                    const scale = (0.92 + 0.08 * easeP).toFixed(3);
-                    item.el.style.transform = `perspective(800px) translate3d(0, ${offsetY}px, 15px) scale(${scale})`;
+                    const offsetY = (11 * (1 - easeP)).toFixed(1);
+                    const scale = (0.93 + 0.07 * easeP).toFixed(3);
+                    item.el.style.transform = `perspective(800px) translate3d(0, ${offsetY}px, 12px) scale(${scale})`;
                     item.el.style.opacity = easeP.toFixed(3);
                 } else if (item.type === 'code-card') {
                     // Code-IDE card: 3D terminal materialization + line scanning
                     const frameEase = easeOutQuart(progress);
-                    const offsetY = Math.round(30 * (1 - frameEase));
-                    const zDepth = Math.round(-50 * (1 - frameEase));
-                    item.el.style.transform = `perspective(1000px) translate3d(0, ${offsetY}px, ${zDepth}px) rotateX(${(7 * (1 - frameEase)).toFixed(1)}deg) scale(${(0.96 + 0.04 * frameEase).toFixed(3)})`;
+                    const offsetY = (26 * (1 - frameEase)).toFixed(1);
+                    const zDepth = (-44 * (1 - frameEase)).toFixed(1);
+                    item.el.style.transform = `perspective(1000px) translate3d(0, ${offsetY}px, ${zDepth}px) rotateX(${(6.5 * (1 - frameEase)).toFixed(2)}deg) scale(${(0.96 + 0.04 * frameEase).toFixed(3)})`;
                     item.el.style.opacity = Math.min(1.0, 0.25 + frameEase * 0.75).toFixed(3);
 
                     const lines = item.el.querySelectorAll('.drone-code-line, .code-line');

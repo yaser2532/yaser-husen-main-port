@@ -165,15 +165,25 @@
 /* --------------------------------------------------------------------------
    3. Hero Responsiveness, Ghost Backdrop & Dual-Layer Skeleton Portrait (#home)
    -------------------------------------------------------------------------- */
+@media (min-width: 60.01rem) and (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 header#home::before {
     background-image: url('../images/Purple_Ghost.jpeg') !important;
     background-position: center center !important;
     background-size: cover !important;
     opacity: 0.72 !important;
     mix-blend-mode: screen !important;
-    -webkit-mask-image: radial-gradient(ellipse 95% 88% at 50% 48%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 55%, rgba(0, 0, 0, 0) 88%) !important;
-    mask-image: radial-gradient(ellipse 95% 88% at 50% 48%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 55%, rgba(0, 0, 0, 0) 88%) !important;
+    -webkit-mask-image: radial-gradient(ellipse 84% 70% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 46%, rgba(0, 0, 0, 0.16) 66%, rgba(0, 0, 0, 0) 80%) !important;
+    mask-image: radial-gradient(ellipse 84% 70% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 46%, rgba(0, 0, 0, 0.16) 66%, rgba(0, 0, 0, 0) 80%) !important;
     z-index: 0 !important;
+}
+
+header#home .overlay {
+    background: radial-gradient(ellipse 78% 64% at 46% 42%, rgba(16, 8, 30, 0.16) 0%, rgba(8, 4, 18, 0.05) 54%, transparent 80%) !important;
 }
 
 header#home {
