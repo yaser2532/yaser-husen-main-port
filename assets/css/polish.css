@@ -116,10 +116,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Navbar: Glitch Hover Only (no active section highlight/pill)
+   2. Navbar: Original Hover Buttons + Centered Underline (no active pill)
    -------------------------------------------------------------------------- */
-#navbar .nav-links a,
-#navbar .nav-links a.active {
+#navbar .nav-links a.active:not(:hover) {
     background: transparent !important;
     border-color: transparent !important;
     box-shadow: none !important;
@@ -131,35 +130,19 @@
     content: none !important;
 }
 
-#navbar .nav-links a {
-    position: relative;
-    overflow: visible;
-}
-
 #navbar .nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    bottom: 2px;
-    height: 2px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-gold), var(--pf-accent-crimson));
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 0.24s var(--pf-ease);
-}
-
-#navbar .nav-links a:hover {
-    color: #ffffff !important;
-    background: rgba(25, 227, 208, 0.08) !important;
-    border-color: rgba(25, 227, 208, 0.35) !important;
-    text-shadow: -2px 0 var(--pf-accent), 2px 0 var(--pf-accent-crimson), 0 0 12px rgba(25, 227, 208, 0.55) !important;
-    animation: pfGlitchFlicker 0.28s steps(2, end) 1 !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: -2px !important;
+    width: 72% !important;
+    transform: translateX(-50%) scaleX(0) !important;
+    transform-origin: center !important;
 }
 
 #navbar .nav-links a:hover::after {
-    transform: scaleX(1);
+    left: 50% !important;
+    width: 72% !important;
+    transform: translateX(-50%) scaleX(1) !important;
 }
 
 @media (min-width: 60.01rem) {
@@ -180,8 +163,19 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Responsiveness & Dual-Layer Skeleton Portrait (#home)
+   3. Hero Responsiveness, Ghost Backdrop & Dual-Layer Skeleton Portrait (#home)
    -------------------------------------------------------------------------- */
+header#home::before {
+    background-image: url('../images/Purple_Ghost.jpeg') !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    opacity: 0.72 !important;
+    mix-blend-mode: screen !important;
+    -webkit-mask-image: radial-gradient(ellipse 95% 88% at 50% 48%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 55%, rgba(0, 0, 0, 0) 88%) !important;
+    mask-image: radial-gradient(ellipse 95% 88% at 50% 48%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 55%, rgba(0, 0, 0, 0) 88%) !important;
+    z-index: 0 !important;
+}
+
 header#home {
     min-height: 100svh;
     height: auto !important;
