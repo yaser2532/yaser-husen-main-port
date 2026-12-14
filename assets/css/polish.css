@@ -898,6 +898,14 @@ footer button.pf-back-to-top:hover * {
     }
 }
 
+@media (max-width: 60rem) {
+    .burger > div {
+        flex: 0 0 2px !important;
+        min-height: 2px !important;
+        height: 2px !important;
+    }
+}
+
 @media (max-width: 30rem) {
     .pf-logo-sub {
         display: none;

@@ -370,10 +370,12 @@
         const btn = document.getElementById('pf-back-to-top');
         if (!btn) return;
         btn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: reducedMotion ? 'auto' : 'smooth'
-            });
+            const behavior = reducedMotion ? 'auto' : 'smooth';
+            const homeEl = document.getElementById('home');
+            if (homeEl && typeof homeEl.scrollIntoView === 'function') {
+                homeEl.scrollIntoView({ behavior });
+            }
+            window.scrollTo({ top: 0, behavior });
         });
     }
 
