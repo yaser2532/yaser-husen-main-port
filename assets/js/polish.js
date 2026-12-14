@@ -333,10 +333,21 @@
         }
     }
 
+    function initReducedMotionStats() {
+        if (!reducedMotion) return;
+        document.querySelectorAll('#about-me .stat-number[data-target]').forEach((stat) => {
+            const target = parseInt(stat.getAttribute('data-target'), 10);
+            if (!isNaN(target)) {
+                stat.textContent = target > 90 ? `${target}%` : `${target}+`;
+            }
+        });
+    }
+
     function initAll() {
         initReveals();
         initHeroLens();
         initMarqueeConsole();
+        initReducedMotionStats();
     }
 
     if (document.readyState === 'loading') {

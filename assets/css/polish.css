@@ -717,3 +717,115 @@ footer button.pf-back-to-top:hover * {
         display: none;
     }
 }
+
+/* --------------------------------------------------------------------------
+   5. About "Spec Panel" (5.5)
+   -------------------------------------------------------------------------- */
+.pf-spec-panel {
+    margin: 1.5rem 0 2rem;
+    border-radius: var(--pf-radius-card);
+    border: 1px solid var(--pf-panel-border);
+    background: var(--pf-panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.pf-spec-row {
+    display: grid;
+    grid-template-columns: 7.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.78rem 1.15rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--pf-accent-2) 16%, transparent);
+}
+
+.pf-spec-row:last-child {
+    border-bottom: none;
+}
+
+.pf-spec-row dt {
+    font-family: var(--pf-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted, #8a7fa8);
+}
+
+.pf-spec-row dd {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--pf-accent);
+    line-height: 1.4;
+}
+
+#about-me .stat-number {
+    font-family: var(--pf-mono);
+    letter-spacing: -0.03em;
+}
+
+@media (max-width: 30rem) {
+    .pf-spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+        padding: 0.65rem 0.95rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. Projects "Archive Cards with Timecodes" (5.4)
+   -------------------------------------------------------------------------- */
+.pf-archive-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--pf-accent-2) 18%, transparent);
+}
+
+.pf-archive-idx {
+    font-family: var(--pf-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--text-muted, #8a7fa8);
+}
+
+.pf-archive-badge {
+    font-family: var(--pf-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.16rem 0.55rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-accent-line);
+    background: var(--pf-accent-soft);
+    color: var(--pf-accent);
+}
+
+.project-card .project-details h3 {
+    transition: color 0.22s var(--pf-ease);
+}
+
+.project-card:hover .project-details h3 {
+    color: var(--pf-accent);
+}
+
+.project-card .project-type {
+    font-family: var(--pf-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+}
+
+.project-card .project-link {
+    min-height: 36px;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-accent-line);
+    padding: 0.35rem 0.85rem;
+    font-family: var(--pf-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
