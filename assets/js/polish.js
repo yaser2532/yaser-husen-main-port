@@ -227,9 +227,116 @@
         }, { once: true });
     }
 
+    /* ----------------------------------------------------------------------
+       3. Live Marquee Console (5.2 — reads directly from skills.matrix.ts)
+       ---------------------------------------------------------------------- */
+    function initMarqueeConsole() {
+        const consoleEl = document.getElementById('pf-marquee-console');
+        const track = document.getElementById('pf-marquee-track');
+        const toggleBtn = document.getElementById('pf-marquee-toggle');
+        const speedBtn = document.getElementById('pf-marquee-speed');
+        const activeOut = document.getElementById('pf-marquee-active');
+        if (!consoleEl || !track) return;
+
+        // Map over existing skills in #about-me terminal (no hardcoded duplication)
+        const rawSkills = Array.from(document.querySelectorAll('#about-me .terminal-pre .code-str'))
+            .map((el) => el.textContent.replace(/^['"]|['"]$/g, '').trim())
+            .filter(Boolean);
+
+        if (!rawSkills.length) {
+            consoleEl.style.display = 'none';
+            return;
+        }
+
+        function buildGroup(isClone) {
+            const group = document.createElement('div');
+            group.className = 'pf-marquee-group';
+            if (isClone) group.setAttribute('aria-hidden', 'true');
+
+            rawSkills.forEach((skill, idx) => {
+                const card = document.createElement('div');
+                card.className = 'pf-tool-card';
+                if (!isClone) card.tabIndex = 0;
+
+                const meta = document.createElement('div');
+                meta.className = 'pf-tool-meta';
+
+                const cat = document.createElement('span');
+                cat.className = 'pf-mono-label pf-accent-text';
+                cat.textContent = `MOD.${String(idx + 1).padStart(2, '0')}`;
+
+                const dot = document.createElement('span');
+                dot.className = 'pf-spec-dot';
+                dot.setAttribute('aria-hidden', 'true');
+
+                meta.appendChild(cat);
+                meta.appendChild(dot);
+
+                const name = document.createElement('div');
+                name.className = 'pf-tool-name';
+                name.textContent = skill;
+
+                const tags = document.createElement('div');
+                tags.className = 'pf-tool-tags';
+                const tagChip = document.createElement('span');
+                tagChip.className = 'pf-mini-chip';
+                tagChip.textContent = 'v2.6';
+                tags.appendChild(tagChip);
+
+                card.appendChild(meta);
+                card.appendChild(name);
+                card.appendChild(tags);
+
+                const setStatus = () => {
+                    if (activeOut) activeOut.textContent = skill.toUpperCase();
+                };
+                const resetStatus = () => {
+                    if (activeOut) activeOut.textContent = `ALL ${String(rawSkills.length).padStart(2, '0')} MODULES ONLINE`;
+                };
+
+                card.addEventListener('mouseenter', setStatus);
+                card.addEventListener('mouseleave', resetStatus);
+                card.addEventListener('focus', setStatus);
+                card.addEventListener('blur', resetStatus);
+
+                group.appendChild(card);
+            });
+            return group;
+        }
+
+        track.appendChild(buildGroup(false));
+        track.appendChild(buildGroup(true));
+
+        const SPEEDS = [
+            { label: 'SLOW', dur: '42s' },
+            { label: 'NORMAL', dur: '28s' },
+            { label: 'FAST', dur: '16s' }
+        ];
+        let speedIdx = 1;
+        let paused = false;
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                paused = !paused;
+                consoleEl.setAttribute('data-paused', paused ? 'true' : 'false');
+                toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                toggleBtn.textContent = paused ? 'PLAY' : 'PAUSE';
+            });
+        }
+
+        if (speedBtn) {
+            speedBtn.addEventListener('click', () => {
+                speedIdx = (speedIdx + 1) % SPEEDS.length;
+                consoleEl.style.setProperty('--pf-marquee-dur', SPEEDS[speedIdx].dur);
+                speedBtn.textContent = `SPEED: ${SPEEDS[speedIdx].label}`;
+            });
+        }
+    }
+
     function initAll() {
         initReveals();
         initHeroLens();
+        initMarqueeConsole();
     }
 
     if (document.readyState === 'loading') {

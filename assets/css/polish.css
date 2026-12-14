@@ -411,3 +411,309 @@ footer button.pf-back-to-top:hover * {
         margin-left: 0;
     }
 }
+
+/* --------------------------------------------------------------------------
+   3. Services "Stage Cards" (5.3)
+   -------------------------------------------------------------------------- */
+#profile-expertise .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+#profile-expertise .expertise-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+}
+
+#profile-expertise .expertise-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem 1.4rem 1.35rem;
+    border-radius: var(--pf-radius-card);
+    position: relative;
+}
+
+.pf-card-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-2), var(--pf-accent-gold));
+    opacity: 0;
+    transition: opacity 0.25s var(--pf-ease);
+    pointer-events: none;
+}
+
+#profile-expertise .expertise-card:hover .pf-card-top-bar {
+    opacity: 1;
+}
+
+.pf-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--pf-panel-border);
+}
+
+.pf-stage-num {
+    font-family: var(--pf-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--pf-accent);
+}
+
+.pf-stage-code {
+    font-family: var(--pf-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted, #8a7fa8);
+}
+
+.pf-stage-icon-tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pf-accent-soft);
+    border: 1px solid var(--pf-accent-line);
+    margin-bottom: 1rem;
+}
+
+.pf-stage-icon-tile .expertise-icon {
+    margin-bottom: 0;
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+#profile-expertise .expertise-card p {
+    margin-bottom: 1.25rem;
+}
+
+.pf-stage-foot {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid color-mix(in srgb, var(--pf-accent-2) 18%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pf-stage-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.pf-mini-chip {
+    font-family: var(--pf-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.18rem 0.48rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-panel-border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary, #cfc6e6);
+}
+
+.pf-stage-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--pf-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--pf-accent);
+}
+
+@media (max-width: 68.75rem) {
+    #profile-expertise .expertise-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 40rem) {
+    #profile-expertise .expertise-cards-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Live Marquee Console (5.2)
+   -------------------------------------------------------------------------- */
+.pf-marquee-console {
+    margin-top: 3rem;
+    border-radius: var(--pf-radius-card);
+    border: 1px solid var(--pf-panel-border);
+    background: var(--pf-panel-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+    --pf-marquee-dur: 28s;
+    --pf-marquee-state: running;
+}
+
+.pf-console-top,
+.pf-console-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 1.15rem;
+    background: rgba(6, 3, 14, 0.72);
+}
+
+.pf-console-top {
+    border-bottom: 1px solid var(--pf-panel-border);
+}
+
+.pf-console-status {
+    border-top: 1px solid var(--pf-panel-border);
+}
+
+.pf-console-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pf-control-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pf-control-pill {
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-panel-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary, #f3eeff);
+    font-family: var(--pf-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.pf-control-pill[aria-pressed="true"] {
+    border-color: var(--pf-accent-gold);
+    color: var(--pf-accent-gold);
+}
+
+.pf-marquee-viewport {
+    position: relative;
+    overflow: hidden;
+    padding: 1.25rem 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.pf-marquee-track {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    animation: pfMarqueeScroll var(--pf-marquee-dur) linear infinite;
+    animation-play-state: var(--pf-marquee-state);
+}
+
+.pf-marquee-console:hover .pf-marquee-track,
+.pf-marquee-console:focus-within .pf-marquee-track,
+.pf-marquee-console[data-paused="true"] .pf-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes pfMarqueeScroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.pf-marquee-group {
+    display: flex;
+    gap: 0.9rem;
+    padding-right: 0.9rem;
+}
+
+.pf-tool-card {
+    flex: 0 0 auto;
+    width: clamp(13.5rem, 24vw, 16.5rem);
+    padding: 0.95rem 1.05rem;
+    border-radius: 14px;
+    border: 1px solid var(--pf-panel-border);
+    background: rgba(12, 6, 24, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: transform 0.22s var(--pf-ease), border-color 0.22s var(--pf-ease), opacity 0.22s var(--pf-ease);
+    cursor: default;
+}
+
+.pf-marquee-track:hover .pf-tool-card:not(:hover),
+.pf-marquee-track:focus-within .pf-tool-card:not(:focus) {
+    opacity: 0.62;
+}
+
+.pf-tool-card:hover,
+.pf-tool-card:focus-visible {
+    transform: translateY(-2px) scale(1.03);
+    border-color: var(--pf-accent);
+    opacity: 1 !important;
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+}
+
+.pf-tool-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+}
+
+.pf-tool-name {
+    font-family: var(--font-headings);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-primary, #f3eeff);
+    line-height: 1.3;
+}
+
+.pf-tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-marquee-viewport {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding: 1rem 1.15rem;
+    }
+    .pf-marquee-track {
+        animation: none !important;
+        width: auto;
+    }
+    .pf-marquee-group[aria-hidden="true"] {
+        display: none;
+    }
+}
