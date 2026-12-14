@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    // Single constant for optional real alternate-layer hero asset (x-ray / wireframe / duotone)
+    // Optional override if swapping skeleton asset later (index.html uses gb-img.png by default)
     const HERO_ALT_LAYER_SRC = null;
 
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -112,11 +112,9 @@
         const coordsEl = document.getElementById('pf-lens-coords');
         if (!stage || !effectBtn || !sizeBtn) return;
 
-        const altLayer = stage.querySelector('.pf-lens-alt-layer');
-        const altImg = stage.querySelector('.pf-lens-alt-img');
-        if (HERO_ALT_LAYER_SRC && altImg && altLayer) {
-            altImg.src = HERO_ALT_LAYER_SRC;
-            altLayer.classList.add('has-custom-alt');
+        const skeletonImg = stage.querySelector('.pf-lens-skeleton');
+        if (HERO_ALT_LAYER_SRC && skeletonImg) {
+            skeletonImg.src = HERO_ALT_LAYER_SRC;
         }
 
         const SIZES = [
@@ -180,7 +178,8 @@
             rafId = null;
             if (document.hidden || !stageVisible) return;
 
-            const ease = reducedMotion ? 1 : 0.22;
+            // Gentle, gradual easing so the skeleton layer fades in smoothly under the portrait
+            const ease = reducedMotion ? 1 : 0.11;
             curX += (targetX - curX) * ease;
             curY += (targetY - curY) * ease;
             curR += (targetR - curR) * ease;

@@ -1,9 +1,11 @@
 /* ==========================================================================
    SPEC-SHEET TECHNO POLISH LAYER (pf-*)
    - 2nd-Layer Lightweight 3D Distant Starfield (#pf-starfield-layer)
-   - Responsive Flex Hero "Lens + Reveal" Portrait (#home)
-   - Glitching Section Titles (.section-title)
-   - Expertise Stage Cards (#profile-expertise, without portrait)
+   - Responsive Flex Hero & Dual-Layer Skeleton Portrait (#home)
+   - Crisp Solid Section Titles + Chromatic Glitch Hover (.section-title)
+   - Navbar Glitch Hover Only (no active section highlight)
+   - Creative Text & "Message Me" Button Glitch Effects
+   - Expertise Stage Cards (#profile-expertise, no portrait)
    - Attractive Certifications Cards (#certificates)
    - 3D-Interactive Control Room Footer with Original Cyber-Dock Vibes (#contact)
    ========================================================================== */
@@ -12,10 +14,11 @@
     --pf-accent: var(--cp-turquoise, #19e3d0);
     --pf-accent-2: var(--cp-purple, #9d4dff);
     --pf-accent-gold: var(--cp-gold, #f2c14e);
+    --pf-accent-crimson: #ff1e42;
     --pf-accent-soft: color-mix(in srgb, var(--pf-accent) 12%, transparent);
     --pf-accent-line: color-mix(in srgb, var(--pf-accent) 28%, transparent);
-    --pf-panel-bg: color-mix(in srgb, #0b0618 80%, transparent);
-    --pf-panel-border: color-mix(in srgb, var(--pf-accent) 20%, transparent);
+    --pf-panel-bg: color-mix(in srgb, #0b0618 82%, transparent);
+    --pf-panel-border: color-mix(in srgb, var(--pf-accent) 22%, transparent);
     --pf-radius-card: 20px;
     --pf-radius-pill: 999px;
     --pf-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -113,8 +116,78 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Hero "Lens + Reveal" Flex Layout, Reframed Portrait & HUD (#home)
+   2. Navbar: Glitch Hover Only (no active section highlight/pill)
    -------------------------------------------------------------------------- */
+#navbar .nav-links a,
+#navbar .nav-links a.active {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: #cbd5e1 !important;
+}
+
+#navbar .nav-links a.active::before {
+    display: none !important;
+    content: none !important;
+}
+
+#navbar .nav-links a {
+    position: relative;
+    overflow: visible;
+}
+
+#navbar .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-gold), var(--pf-accent-crimson));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.24s var(--pf-ease);
+}
+
+#navbar .nav-links a:hover {
+    color: #ffffff !important;
+    background: rgba(25, 227, 208, 0.08) !important;
+    border-color: rgba(25, 227, 208, 0.35) !important;
+    text-shadow: -2px 0 var(--pf-accent), 2px 0 var(--pf-accent-crimson), 0 0 12px rgba(25, 227, 208, 0.55) !important;
+    animation: pfGlitchFlicker 0.28s steps(2, end) 1 !important;
+}
+
+#navbar .nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+@media (min-width: 60.01rem) {
+    #navbar .nav-links > li.mobile-only-action {
+        display: none !important;
+    }
+    #navbar .nav-links a {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 60rem) {
+    .burger > div {
+        flex: 0 0 2px !important;
+        min-height: 2px !important;
+        height: 2px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero Responsiveness & Dual-Layer Skeleton Portrait (#home)
+   -------------------------------------------------------------------------- */
+header#home {
+    min-height: 100svh;
+    height: auto !important;
+    padding: clamp(4.5rem, 8vh, 5.75rem) clamp(1.1rem, 4.5vw, 4rem) clamp(2rem, 4vh, 3rem) !important;
+}
+
 .pf-hero-shell {
     width: 100%;
     max-width: 82rem;
@@ -123,13 +196,13 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: clamp(1.75rem, 4vw, 3.75rem);
+    gap: clamp(1.5rem, 3.5vw, 3.25rem);
     position: relative;
     z-index: 2;
 }
 
 .pf-hero-shell > .header-content {
-    flex: 1 1 28rem;
+    flex: 1 1 26rem;
     max-width: 100%;
     min-width: 0;
 }
@@ -138,10 +211,11 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    flex: 1 1 clamp(16.5rem, 32vw, 29rem);
-    max-width: clamp(18.5rem, 36vw, 31rem);
+    align-items: center;
+    gap: 0.7rem;
+    flex: 0 1 clamp(16rem, 29vw, 24.5rem);
     width: 100%;
+    max-width: clamp(17rem, 30vw, 25rem);
     margin-left: auto;
     min-width: 0;
 }
@@ -150,7 +224,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
+    width: 100%;
 }
 
 .pf-hud-btn {
@@ -158,7 +233,7 @@
     align-items: center;
     gap: 0.45rem;
     min-height: 44px;
-    padding: 0.45rem 0.9rem;
+    padding: 0.42rem 0.85rem;
     border-radius: var(--pf-radius-pill);
     border: 1px solid var(--pf-panel-border);
     background: var(--pf-panel-bg);
@@ -166,7 +241,7 @@
     -webkit-backdrop-filter: blur(12px);
     color: var(--text-primary, #f3eeff);
     font-family: var(--pf-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -207,28 +282,30 @@ footer button.pf-back-to-top:hover * {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
-    padding: 0.25rem 0.7rem;
+    padding: 0.25rem 0.68rem;
     border-radius: var(--pf-radius-pill);
     border: 1px dashed var(--pf-accent-line);
     background: color-mix(in srgb, var(--pf-accent) 9%, transparent);
     color: var(--cp-turquoise-soft, #7ff5e8);
     font-family: var(--pf-mono);
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     font-weight: 600;
     letter-spacing: 0.09em;
     text-transform: uppercase;
     margin-left: auto;
 }
 
+/* Portrait Stage: natural 3:4 portrait aspect ratio matching both g-img.webp & gb-img.png */
 .pf-lens-stage {
     position: relative;
     width: 100%;
-    height: clamp(310px, 56vh, 520px);
+    aspect-ratio: 3 / 4;
+    max-height: min(68vh, 500px);
     border-radius: var(--pf-radius-card);
     border: 1px solid color-mix(in srgb, var(--pf-accent) 26%, rgba(157, 77, 255, 0.35));
-    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--pf-accent-2) 18%, #090514) 0%, #05030a 84%);
+    background: #05030a;
     box-shadow:
-        0 24px 56px rgba(0, 0, 0, 0.76),
+        0 24px 56px rgba(0, 0, 0, 0.78),
         0 0 32px color-mix(in srgb, var(--pf-accent) 14%, transparent),
         0 0 54px color-mix(in srgb, var(--pf-accent-2) 14%, transparent),
         inset 0 0 24px color-mix(in srgb, var(--pf-accent) 10%, transparent);
@@ -237,23 +314,23 @@ footer button.pf-back-to-top:hover * {
     user-select: none;
     cursor: crosshair;
     --lx: 50%;
-    --ly: 48%;
+    --ly: 42%;
     --lr: 0px;
-    transition: border-color 0.25s var(--pf-ease), box-shadow 0.25s var(--pf-ease);
+    transition: border-color 0.3s var(--pf-ease), box-shadow 0.3s var(--pf-ease);
 }
 
 .pf-lens-stage[data-lens-active="true"] {
     border-color: var(--pf-accent);
     box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.82),
+        0 24px 60px rgba(0, 0, 0, 0.84),
         0 0 38px color-mix(in srgb, var(--pf-accent) 26%, transparent),
-        inset 0 0 26px color-mix(in srgb, var(--pf-accent) 14%, transparent);
+        0 0 48px rgba(157, 77, 255, 0.28);
 }
 
 .pf-lens-aura {
     position: absolute;
-    inset: -18%;
-    background: radial-gradient(circle at 50% 45%, rgba(25, 227, 208, 0.14), rgba(157, 77, 255, 0.14) 45%, transparent 72%);
+    inset: -16%;
+    background: radial-gradient(circle at 50% 45%, rgba(25, 227, 208, 0.14), rgba(157, 77, 255, 0.16) 45%, transparent 72%);
     filter: blur(22px);
     pointer-events: none;
     z-index: 0;
@@ -271,50 +348,46 @@ footer button.pf-back-to-top:hover * {
 .pf-tick-bl { bottom: 38px; left: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-left: 2px solid var(--pf-accent-gold); }
 .pf-tick-br { bottom: 38px; right: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-right: 2px solid var(--pf-accent-gold); }
 
-/* Reframed portrait: shows face, neck, shoulders, and chest clearly across viewports */
+/* Both layers share identical 3:4 cover alignment centered on face, shoulders, and chest */
 .pf-lens-img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: calc(100% - 32px);
     object-fit: cover;
-    object-position: 52% 76%;
+    object-position: 50% 42%;
     display: block;
     pointer-events: none;
 }
 
-.pf-lens-base {
+.pf-lens-skeleton {
     z-index: 2;
-    filter: contrast(1.07) brightness(1.13) saturate(1.06);
+    opacity: 1;
+    filter: contrast(1.08) brightness(1.06);
 }
 
-.pf-lens-alt-layer {
-    position: absolute;
-    inset: 0;
+.pf-lens-top {
     z-index: 3;
-    pointer-events: none;
-    clip-path: circle(var(--lr) at var(--lx) var(--ly));
-    -webkit-clip-path: circle(var(--lr) at var(--lx) var(--ly));
-    background: #05030c;
+    opacity: 1;
+    filter: contrast(1.06) brightness(1.12) saturate(1.05);
+    transition: opacity 0.55s var(--pf-ease);
+    -webkit-mask-image: radial-gradient(
+        circle var(--lr) at var(--lx) var(--ly),
+        rgba(0, 0, 0, 0.28) 0%,
+        rgba(0, 0, 0, 0.44) 55%,
+        rgba(0, 0, 0, 1) 100%
+    );
+    mask-image: radial-gradient(
+        circle var(--lr) at var(--lx) var(--ly),
+        rgba(0, 0, 0, 0.28) 0%,
+        rgba(0, 0, 0, 0.44) 55%,
+        rgba(0, 0, 0, 1) 100%
+    );
 }
 
-.pf-lens-alt-img {
-    filter: grayscale(1) contrast(1.45) brightness(0.88) sepia(1) hue-rotate(138deg) saturate(3.2);
-}
-
-.pf-lens-alt-layer.has-custom-alt .pf-lens-alt-img {
-    filter: none;
-}
-
-.pf-lens-alt-wireframe {
-    position: absolute;
-    inset: 0;
-    bottom: 32px;
-    background-image:
-        repeating-linear-gradient(0deg, rgba(25, 227, 208, 0.14) 0px, rgba(25, 227, 208, 0.14) 1px, transparent 1px, transparent 5px),
-        radial-gradient(circle at 50% 45%, rgba(25, 227, 208, 0.14), rgba(157, 77, 255, 0.22));
-    mix-blend-mode: screen;
-    pointer-events: none;
+/* Ever-so-gradual global softness on hover while keeping face partially visible */
+.pf-lens-stage[data-lens-active="true"] .pf-lens-top {
+    opacity: 0.86;
 }
 
 .pf-lens-scanline {
@@ -323,11 +396,17 @@ footer button.pf-back-to-top:hover * {
     right: 0;
     height: 2px;
     top: 0;
-    background: linear-gradient(90deg, transparent, var(--pf-accent), var(--pf-accent-gold), transparent);
-    opacity: 0.75;
+    z-index: 4;
+    background: linear-gradient(90deg, transparent, var(--pf-accent), var(--pf-accent-2), transparent);
+    opacity: 0;
     box-shadow: 0 0 12px var(--pf-accent);
-    animation: pfLensSweep 2.6s linear infinite;
+    transition: opacity 0.35s ease;
     pointer-events: none;
+}
+
+.pf-lens-stage[data-lens-active="true"] .pf-lens-scanline {
+    opacity: 0.65;
+    animation: pfLensSweep 2.8s linear infinite;
 }
 
 @keyframes pfLensSweep {
@@ -343,12 +422,12 @@ footer button.pf-back-to-top:hover * {
     height: calc(var(--lr) * 2);
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 1.5px solid var(--pf-accent);
-    box-shadow: 0 0 22px color-mix(in srgb, var(--pf-accent) 45%, transparent), inset 0 0 14px color-mix(in srgb, var(--pf-accent) 22%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--pf-accent) 85%, white);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--pf-accent) 40%, transparent), inset 0 0 16px rgba(157, 77, 255, 0.28);
     pointer-events: none;
     z-index: 5;
     opacity: 0;
-    transition: opacity 0.2s var(--pf-ease);
+    transition: opacity 0.28s var(--pf-ease);
 }
 
 .pf-lens-stage[data-lens-active="true"] .pf-lens-ring {
@@ -398,6 +477,30 @@ footer button.pf-back-to-top:hover * {
     z-index: 6;
 }
 
+/* Short-height laptops & tablets: ensure full hero stays visible without clipping */
+@media (max-height: 780px) and (min-width: 60.01rem) {
+    header#home {
+        padding-top: 4.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    header#home .hero-title {
+        font-size: clamp(2.6rem, 5.4vw, 4.4rem) !important;
+        margin-bottom: 0.4rem !important;
+    }
+    header#home .hero-subtitle {
+        font-size: clamp(1.1rem, 1.8vw, 1.35rem) !important;
+        margin-bottom: 0.75rem !important;
+    }
+    header#home .hero-about-tile {
+        padding: 0.85rem 1.1rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+    header#home .hero-traits-list {
+        margin-bottom: 1rem !important;
+        gap: 0.45rem !important;
+    }
+}
+
 @media (max-width: 60rem) {
     .pf-hero-shell > .header-content {
         flex: 1 1 100%;
@@ -405,19 +508,16 @@ footer button.pf-back-to-top:hover * {
     .pf-hero-lens-wrap {
         flex: 1 1 100%;
         margin: 0 auto;
-        max-width: min(100%, 26rem);
+        max-width: min(100%, 22rem);
     }
     .pf-lens-stage {
-        height: clamp(320px, 52vh, 460px);
+        max-height: min(58vh, 420px);
     }
 }
 
 @media (max-width: 30rem) {
     .pf-hero-lens-wrap {
-        max-width: 100%;
-    }
-    .pf-lens-stage {
-        height: clamp(290px, 48vh, 390px);
+        max-width: min(100%, 19.5rem);
     }
     .pf-hud-chip {
         margin-left: 0;
@@ -429,21 +529,23 @@ footer button.pf-back-to-top:hover * {
         animation: none !important;
         display: none;
     }
+    .pf-lens-top {
+        transition: none !important;
+    }
 }
 
 /* --------------------------------------------------------------------------
-   3. Section Titles: Styled Gradient + Chromatic Glitch Hover Effect
+   4. Crisp Solid Section Titles + Creative Chromatic Glitch Hover
    -------------------------------------------------------------------------- */
 .section-title {
     position: relative;
     display: inline-block;
     letter-spacing: -0.02em;
-    background: linear-gradient(115deg, #ffffff 0%, #f3eeff 52%, var(--pf-accent-soft, #7ff5e8) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 0 0 24px rgba(157, 77, 255, 0.22);
-    transition: transform 0.22s var(--pf-ease), filter 0.22s var(--pf-ease);
+    color: #f3eeff !important;
+    background: none !important;
+    -webkit-text-fill-color: #f3eeff !important;
+    text-shadow: 0 0 20px rgba(157, 77, 255, 0.25);
+    transition: transform 0.2s var(--pf-ease), text-shadow 0.2s var(--pf-ease);
     cursor: default;
 }
 
@@ -458,12 +560,12 @@ footer button.pf-back-to-top:hover * {
 }
 
 .section-title:hover {
-    -webkit-text-fill-color: #ffffff;
-    color: #ffffff;
-    animation: pfTitleGlitch 0.34s steps(2, end) 1;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    animation: pfTitleGlitch 0.36s steps(2, end) 1;
     text-shadow:
-        -3px 0 rgba(25, 227, 208, 0.92),
-        3px 0 rgba(255, 30, 66, 0.88),
+        -3px 0 rgba(25, 227, 208, 0.95),
+        3px 0 rgba(255, 30, 66, 0.92),
         0 0 22px rgba(242, 193, 78, 0.45) !important;
 }
 
@@ -474,21 +576,89 @@ footer button.pf-back-to-top:hover * {
 
 @keyframes pfTitleGlitch {
     0% { transform: translate3d(0, 0, 0) skewX(0deg); }
-    20% { transform: translate3d(-3px, 1px, 0) skewX(-4deg); }
-    45% { transform: translate3d(3px, -1px, 0) skewX(4deg); }
+    20% { transform: translate3d(-3px, 1px, 0) skewX(-5deg); }
+    45% { transform: translate3d(3px, -1px, 0) skewX(5deg); }
     70% { transform: translate3d(-2px, 0, 0) skewX(-2deg); }
     100% { transform: translate3d(0, 0, 0) skewX(0deg); }
 }
 
+@keyframes pfGlitchFlicker {
+    0% { transform: translate3d(0, 0, 0); }
+    25% { transform: translate3d(-2px, 0, 0) skewX(-3deg); }
+    50% { transform: translate3d(2px, -1px, 0) skewX(3deg); }
+    75% { transform: translate3d(-1px, 1px, 0) skewX(-1deg); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   5. Creative Text Glitch Hover & "Message Me" Button Glitch Effect
+   -------------------------------------------------------------------------- */
+.hero-subtitle:hover,
+.expertise-card:hover h4,
+.project-card:hover .project-details h3,
+.cert-card:hover .cert-info h3 {
+    color: #ffffff !important;
+    text-shadow:
+        -2px 0 rgba(25, 227, 208, 0.92),
+        2px 0 rgba(255, 30, 66, 0.85),
+        0 0 14px rgba(242, 193, 78, 0.35) !important;
+    animation: pfGlitchFlicker 0.3s steps(2, end) 1;
+}
+
+.hero-traits-list .trait-tag:hover {
+    text-shadow: -1.5px 0 var(--pf-accent), 1.5px 0 var(--pf-accent-crimson) !important;
+    animation: pfGlitchFlicker 0.25s steps(2, end) 1;
+}
+
+.about-text p,
+.section-desc,
+.section-intro {
+    transition: color 0.22s ease, text-shadow 0.22s ease;
+}
+
+.about-text p:hover,
+.section-desc:hover,
+.section-intro:hover {
+    color: #f3eeff;
+    text-shadow: -1px 0 rgba(25, 227, 208, 0.45), 1px 0 rgba(157, 77, 255, 0.45);
+}
+
+/* Dedicated Glitch Hover Effect for "Message Me" button in #secret-desk */
+#secret-desk a#secret-message-btn.message-btn {
+    position: relative;
+    transition: transform 0.2s var(--pf-ease), box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+#secret-desk a#secret-message-btn.message-btn:hover {
+    background: linear-gradient(115deg, #19e3d0 0%, #f2c14e 32%, #ff1e42 66%, #9d4dff 100%) !important;
+    background-size: 240% 100% !important;
+    color: #07060b !important;
+    border-color: var(--pf-accent) !important;
+    box-shadow:
+        -3px 0 0 rgba(25, 227, 208, 0.95),
+        3px 0 0 rgba(255, 30, 66, 0.95),
+        0 0 28px rgba(25, 227, 208, 0.72),
+        0 0 46px rgba(242, 193, 78, 0.42) !important;
+    animation: pfGlitchFlicker 0.26s steps(2, end) 1, btnGlitchGradSweep 1.6s linear infinite !important;
+    transform: translateY(-2px) scale(1.03) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .section-title:hover {
+    .section-title:hover,
+    #navbar .nav-links a:hover,
+    .hero-subtitle:hover,
+    .expertise-card:hover h4,
+    .project-card:hover .project-details h3,
+    .cert-card:hover .cert-info h3,
+    .hero-traits-list .trait-tag:hover,
+    #secret-desk a#secret-message-btn.message-btn:hover {
         animation: none !important;
         transform: none !important;
     }
 }
 
 /* --------------------------------------------------------------------------
-   4. Expertise "Stage Cards" (#profile-expertise, no profile portrait)
+   6. Expertise "Stage Cards" (#profile-expertise, no profile portrait)
    -------------------------------------------------------------------------- */
 #profile-expertise .profile-grid.pf-no-portrait {
     grid-template-columns: 1fr;
@@ -634,7 +804,7 @@ footer button.pf-back-to-top:hover * {
 }
 
 /* --------------------------------------------------------------------------
-   5. Attractive Certifications Cards (#certificates)
+   7. Attractive Certifications Cards (#certificates)
    -------------------------------------------------------------------------- */
 #certificates .certificates-grid {
     display: grid;
@@ -688,10 +858,6 @@ footer button.pf-back-to-top:hover * {
     transition: color 0.22s var(--pf-ease);
 }
 
-#certificates .cert-card:hover .cert-info h3 {
-    color: var(--pf-accent);
-}
-
 #certificates .cert-info p {
     font-family: var(--pf-mono);
     font-size: 0.74rem;
@@ -711,7 +877,7 @@ footer button.pf-back-to-top:hover * {
 }
 
 /* --------------------------------------------------------------------------
-   6. Restored Control Room Footer with Original Cyber-Dock Vibes & 3D Hover
+   8. Control Room Footer with Original Cyber-Dock Vibes & 3D Tilt (#contact)
    -------------------------------------------------------------------------- */
 footer.pf-control-room {
     padding: 3rem 0 2.5rem !important;
@@ -971,25 +1137,5 @@ footer.pf-control-room {
     .pf-cr-channels { order: 4; }
     .pf-cr-nav-list a {
         min-height: 44px;
-    }
-}
-
-/* --------------------------------------------------------------------------
-   7. Targeted Navbar Regression Safeguards
-   -------------------------------------------------------------------------- */
-@media (min-width: 60.01rem) {
-    #navbar .nav-links > li.mobile-only-action {
-        display: none !important;
-    }
-    #navbar .nav-links a {
-        white-space: nowrap;
-    }
-}
-
-@media (max-width: 60rem) {
-    .burger > div {
-        flex: 0 0 2px !important;
-        min-height: 2px !important;
-        height: 2px !important;
     }
 }

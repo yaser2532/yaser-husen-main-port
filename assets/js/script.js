@@ -2015,189 +2015,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         let isLampLit = false;
-
-
-
         let angle = 0;
-
-
-
+        let angularVelocity = 0;
         let chainFlex = 0;
-
-
-
-        let swingPhase = 0;
-
-
-
         let isDragging = false;
-
-
-
-
-
-
-
         let dragStartX = 0;
-
-
-
         let dragStartY = 0;
-
-
-
+        let lastDragAngle = 0;
+        let lastDragTime = performance.now();
+        let dragVelocity = 0;
+        let tapDirection = 1;
         let hasMoved = false;
 
-
-
-
-
-
-
         const getHingePoint = () => {
-
-
-
             const rect = lampArm.getBoundingClientRect();
-
-
-
             return {
-
-
-
                 x: rect.left + rect.width / 2,
-
-
-
                 y: rect.top
-
-
-
             };
-
-
-
         };
-
-
-
-
-
-
 
         const handleStart = (clientX, clientY) => {
-
-
-
             isDragging = true;
-
-
-
             hasMoved = false;
-
-
-
             dragStartX = clientX;
-
-
-
             dragStartY = clientY;
-
-
-
+            lastDragAngle = angle;
+            lastDragTime = performance.now();
+            dragVelocity = 0;
+            angularVelocity = 0;
         };
-
-
-
-
-
-
 
         const handleMove = (clientX, clientY) => {
-
-
-
             if (!isDragging) return;
-
-
-
             const dist = Math.hypot(clientX - dragStartX, clientY - dragStartY);
-
-
-
             if (dist > 6) {
-
-
-
                 hasMoved = true;
-
-
-
             }
-
-
-
             const hinge = getHingePoint();
-
-
-
             const dx = clientX - hinge.x;
-
-
-
             const dy = clientY - hinge.y;
-
-
-
             let dragAngle = Math.atan2(dx, Math.max(dy, 30)) * (180 / Math.PI);
+            dragAngle = Math.max(-28, Math.min(28, dragAngle));
 
-
-
-            dragAngle = Math.max(-25, Math.min(25, dragAngle));
-
-
-
+            const now = performance.now();
+            const dt = Math.max(8, now - lastDragTime);
+            const instantVel = ((dragAngle - lastDragAngle) / dt) * 16.6;
+            dragVelocity = dragVelocity * 0.55 + Math.max(-4.5, Math.min(4.5, instantVel)) * 0.45;
+            lastDragAngle = dragAngle;
+            lastDragTime = now;
             angle = dragAngle;
-
-
-
         };
 
-
-
-
-
-
-
         const handleEnd = () => {
-
-
-
-            if (isDragging && !hasMoved) {
-
-
-
-                // User clicked the lamp without dragging - toggle the light!
-
-
-
-                lampSwitch.checked = !lampSwitch.checked;
-
-
-
-                lampSwitch.dispatchEvent(new Event('change'));
-
-
-
+            if (!isDragging) return;
+            if (!hasMoved) {
+                // Single tap: gentle controlled swing; repeated taps alternate & build natural swing
+                // (Light switch #lamp-toggle is the sole control for turning light on/off)
+                angularVelocity = Math.max(-3.2, Math.min(3.2, angularVelocity + tapDirection * 0.48));
+                tapDirection *= -1;
+            } else {
+                // Release from back-and-forth drag: carry actual hand momentum into pendulum swing
+                angularVelocity = Math.max(-4.8, Math.min(4.8, dragVelocity));
             }
-
-
-
             isDragging = false;
-
-
-
         };
 
 
@@ -2403,65 +2284,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         function swingLoop() {
-
-
-
             if (!isDragging) {
+                // True stabilized damped pendulum physics (restores smoothly to 0 deg)
+                const springAccel = -0.024 * angle;
+                angularVelocity = (angularVelocity + springAccel) * 0.968;
+                angle += angularVelocity;
 
-
-
-                if (isLampLit) {
-
-
-
-                    // Gentle, graceful pendulum toggle right and left (~4.2s period, max +/- 6.8 deg)
-
-
-
-                    swingPhase += 0.016;
-
-
-
-                    const targetAngle = Math.sin(swingPhase) * 6.8;
-
-
-
-                    angle += (targetAngle - angle) * 0.045;
-
-
-
-                    chainFlex += (-angle * 0.1 - chainFlex) * 0.06;
-
-
-
-                } else {
-
-
-
-                    // Settle gently back to center 0 deg when switched off
-
-
-
-                    angle += (0 - angle) * 0.06;
-
-
-
-                    chainFlex += (0 - chainFlex) * 0.08;
-
-
-
+                if (Math.abs(angle) < 0.04 && Math.abs(angularVelocity) < 0.02) {
+                    angle = 0;
+                    angularVelocity = 0;
                 }
 
-
-
+                chainFlex += (-angularVelocity * 0.85 - angle * 0.08 - chainFlex) * 0.14;
             } else {
-
-
-
-                chainFlex += (-angle * 0.18 - chainFlex) * 0.12;
-
-
-
+                chainFlex += (-angle * 0.16 - chainFlex) * 0.14;
             }
 
 
@@ -2879,6 +2715,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let navScrollTicking = false;
     const headerContentEl = document.querySelector('.header-content');
+    const heroSectionEl = document.getElementById('home');
 
     window.addEventListener('scroll', () => {
         if (!navScrollTicking) {
@@ -2888,14 +2725,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const scrolled = window.scrollY;
                 const heroHeight = window.innerHeight;
+                const heroTotalH = heroSectionEl ? Math.max(heroHeight, heroSectionEl.offsetHeight) : heroHeight;
+                const fadeStart = Math.max(0, heroTotalH - heroHeight * 0.45);
 
-                if (headerContentEl && scrolled <= heroHeight) {
-                    const percent = scrolled / heroHeight;
-                    headerContentEl.style.opacity = Math.max(0, 1 - percent * 0.95).toFixed(3);
-                    if (window.innerWidth > 768 && window.matchMedia('(hover: hover)').matches) {
-                        headerContentEl.style.transform = `translate3d(0, ${(percent * 20).toFixed(1)}px, 0)`;
-                    } else {
+                if (headerContentEl) {
+                    if (scrolled <= fadeStart) {
+                        headerContentEl.style.opacity = '1';
                         headerContentEl.style.transform = 'none';
+                    } else if (scrolled <= heroTotalH + 120) {
+                        const percent = Math.min(1, (scrolled - fadeStart) / Math.max(200, heroHeight * 0.75));
+                        headerContentEl.style.opacity = Math.max(0.15, 1 - percent * 0.85).toFixed(3);
+                        if (window.innerWidth > 768 && window.matchMedia('(hover: hover)').matches) {
+                            headerContentEl.style.transform = `translate3d(0, ${(percent * 16).toFixed(1)}px, 0)`;
+                        } else {
+                            headerContentEl.style.transform = 'none';
+                        }
                     }
                 }
 

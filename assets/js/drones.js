@@ -43,9 +43,9 @@
     const BAND_BOTTOM = 0.85; // 85% viewport height: elements enter comfortable visual field before extraction
     const SCROLL_VELOCITY_LIMIT = 1800; // px/s (fluid, avoids accidental triggers)
     const SCROLL_SETTLE_MS = 30;       // ms (crisp responsive settle)
-    const SECTION_DWELL_MS = 240;      // ms (cinematic recognition delay as visitor scrolls in: +0.15s fine-tuned)
+    const SECTION_DWELL_MS = 120;      // ms (responsive section recognition)
     const isMobile = window.innerWidth < 768;
-    const MAX_ACTIVE_CREWS = isMobile ? 2 : 3;        // Multi-squad cinematic simultaneous extraction (3 squads desktop, 2 mobile)
+    const MAX_ACTIVE_CREWS = isMobile ? 3 : 5;        // Faster multi-squad extraction so cards never linger invisible
     const DRONE_COUNT = isMobile ? 8 : 12;
     const CREW_SIZE = 3;
     const MAX_BURST_DRONES = isMobile ? 12 : 20;
@@ -949,7 +949,7 @@
                     if (inView) {
                         if (!item.firstVisibleTime) {
                             item.firstVisibleTime = now;
-                        } else if (now - item.firstVisibleTime > 1200) {
+                        } else if (now - item.firstVisibleTime > 650) {
                             finishElementInstantly(item);
                             continue;
                         }
