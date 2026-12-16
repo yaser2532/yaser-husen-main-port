@@ -67,8 +67,8 @@
         handleMouseEnter(e) {
             this.isHovered = true;
             this.cachedRect = this.el.getBoundingClientRect();
-            this.targetTransZ = 0; // Stay on Z=0 plane to prevent 3D hit-test blinking
-            this.targetScale = 1.014;
+            this.targetTransZ = 48; // Keep entire tilted surface in +Z above parent hit-test plane
+            this.targetScale = 0.974;
             this.el.classList.remove('card-3d-settling');
             this.el.classList.add('card-3d-active');
             this.el.style.setProperty('transition', 'none', 'important');
@@ -90,13 +90,14 @@
             const normX = Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1));
             const normY = Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1));
 
-            // Smooth flexible 3D tilt & directional shift without dropping behind hit-test plane
-            const MAX_TILT = 11.5;
+            // Keep corner Z-dip strictly below translateZ(+48px) so edges never clip behind parent
+            const maxDim = Math.max(400, Math.max(rect.width, rect.height));
+            const MAX_TILT = Math.min(7.2, 3200 / maxDim);
             this.targetRotX = -normY * MAX_TILT;
             this.targetRotY = normX * MAX_TILT;
 
-            this.targetTransZ = 0;
-            this.targetScale = 1.014;
+            this.targetTransZ = 48;
+            this.targetScale = 0.974;
             this.targetMoveX = normX * 4.0;
             this.targetMoveY = normY * 3.0;
 
@@ -161,20 +162,26 @@
 
         startLoop() {
             if (!this.animId) {
+                this.lastFrameTime = performance.now();
                 this.update = this.renderFrame.bind(this);
                 this.animId = requestAnimationFrame(this.update);
             }
         }
 
-        renderFrame() {
+        renderFrame(now) {
             // If cursor left during scroll or DOM shift without firing mouseleave, settle immediately
             if (this.isHovered && !this.el.matches(':hover')) {
                 this.handleMouseLeave();
                 return;
             }
 
-            // Spring damping interpolation (smooth physical flex & settling)
-            const lerp = this.isHovered ? 0.16 : 0.22;
+            const ts = typeof now === 'number' ? now : performance.now();
+            const dt = Math.min(0.08, Math.max(0.008, (ts - (this.lastFrameTime || ts)) / 1000));
+            this.lastFrameTime = ts;
+
+            // Frame-rate-independent exponential damping (consistent 60fps/20fps settle speed)
+            const speed = this.isHovered ? 12 : 16;
+            const lerp = 1 - Math.exp(-speed * dt);
 
             this.currentRotX += (this.targetRotX - this.currentRotX) * lerp;
             this.currentRotY += (this.targetRotY - this.currentRotY) * lerp;
@@ -184,12 +191,12 @@
             this.currentScale += (this.targetScale - this.currentScale) * lerp;
 
             const isSettled = !this.isHovered &&
-                Math.abs(this.currentRotX) < 0.02 &&
-                Math.abs(this.currentRotY) < 0.02 &&
+                Math.abs(this.currentRotX) < 0.04 &&
+                Math.abs(this.currentRotY) < 0.04 &&
                 Math.abs(this.currentTransZ) < 0.05 &&
-                Math.abs(this.currentMoveX) < 0.03 &&
-                Math.abs(this.currentMoveY) < 0.03 &&
-                Math.abs(this.currentScale - 1.0) < 0.0005;
+                Math.abs(this.currentMoveX) < 0.04 &&
+                Math.abs(this.currentMoveY) < 0.04 &&
+                Math.abs(this.currentScale - 1.0) < 0.0006;
 
             if (isSettled) {
                 this.resetToRest();
@@ -199,7 +206,7 @@
             // Apply flexible 3D perspective deformation (with !important so scroll-reveal/drone rules cannot lock it)
             const skewX = (-this.currentRotY * 0.14).toFixed(2);
             const skewY = (this.currentRotX * 0.10).toFixed(2);
-            const tfVal = `perspective(950px) translate3d(${this.currentMoveX.toFixed(1)}px, ${this.currentMoveY.toFixed(1)}px, ${this.currentTransZ.toFixed(1)}px) rotateX(${this.currentRotX.toFixed(2)}deg) rotateY(${this.currentRotY.toFixed(2)}deg) skew(${skewX}deg, ${skewY}deg) scale3d(${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)}, 1)`;
+            const tfVal = `perspective(1200px) translate3d(${this.currentMoveX.toFixed(1)}px, ${this.currentMoveY.toFixed(1)}px, ${this.currentTransZ.toFixed(1)}px) rotateX(${this.currentRotX.toFixed(2)}deg) rotateY(${this.currentRotY.toFixed(2)}deg) skew(${skewX}deg, ${skewY}deg) scale3d(${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)}, 1)`;
             this.el.style.setProperty('transform', tfVal, 'important');
 
             this.animId = requestAnimationFrame(this.update);
