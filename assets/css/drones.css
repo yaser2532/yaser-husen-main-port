@@ -14,7 +14,7 @@
     --drone-black: #07080E;
 }
 
-/* 1. Full-Viewport Fixed Canvas Overlay (dark bloodish hue shift) */
+/* 1. Full-Viewport Fixed Canvas Overlay (dark bloodish outer hue with gleaming center) */
 #nb-canvas {
     position: fixed;
     top: 0;
@@ -24,13 +24,13 @@
     pointer-events: none;
     z-index: 9999;
     will-change: transform;
-    filter: hue-rotate(-6deg) saturate(1.22) brightness(0.78);
+    filter: hue-rotate(-6deg) saturate(1.22) brightness(0.96);
     animation: pfDroneBloodHue 7.5s ease-in-out infinite;
 }
 
 @keyframes pfDroneBloodHue {
-    0%, 100% { filter: hue-rotate(-12deg) saturate(1.18) brightness(0.80); }
-    50% { filter: hue-rotate(18deg) saturate(1.32) brightness(0.72); }
+    0%, 100% { filter: hue-rotate(-10deg) saturate(1.18) brightness(0.98); }
+    50% { filter: hue-rotate(16deg) saturate(1.30) brightness(0.92); }
 }
 
 /* 2. Progressive Enhancement: Pending Elements held out in empty space */

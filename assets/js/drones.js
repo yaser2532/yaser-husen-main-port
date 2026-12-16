@@ -83,10 +83,19 @@
             sCtx.arc(cx, cy, radius, 0, Math.PI * 2);
             sCtx.fill();
 
-            // Tiny pure platinum-white pinpoint at the dead center of each drone
-            sCtx.fillStyle = '#F8FAFC';
+            // Bright luminous platinum halo + pure white center point
+            const platGrad = sCtx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(2.2, radius * 1.15));
+            platGrad.addColorStop(0, '#FFFFFF');
+            platGrad.addColorStop(0.55, '#E2E8F0');
+            platGrad.addColorStop(1, 'rgba(226, 232, 240, 0)');
+            sCtx.fillStyle = platGrad;
             sCtx.beginPath();
-            sCtx.arc(cx, cy, Math.min(0.75, radius * 0.42), 0, Math.PI * 2);
+            sCtx.arc(cx, cy, Math.max(2.2, radius * 1.15), 0, Math.PI * 2);
+            sCtx.fill();
+
+            sCtx.fillStyle = '#FFFFFF';
+            sCtx.beginPath();
+            sCtx.arc(cx, cy, Math.max(0.95, radius * 0.56), 0, Math.PI * 2);
             sCtx.fill();
         }
 
