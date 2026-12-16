@@ -189,55 +189,64 @@ header#home .overlay {
 header#home {
     min-height: 100svh;
     height: auto !important;
-    padding: clamp(4.5rem, 8vh, 5.75rem) clamp(1.1rem, 4.5vw, 4rem) clamp(2rem, 4vh, 3rem) !important;
+    padding: clamp(4.25rem, 7.5vh, 5.5rem) clamp(1rem, 4vw, 3.75rem) clamp(1.75rem, 3.5vh, 2.75rem) !important;
 }
 
 .pf-hero-shell {
     width: 100%;
     max-width: 82rem;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: clamp(1.5rem, 3.5vw, 3.25rem);
+    gap: clamp(1.25rem, 3.4vw, 3.25rem);
     position: relative;
     z-index: 2;
 }
 
 .pf-hero-shell > .header-content {
-    flex: 1 1 26rem;
+    width: 100%;
     max-width: 100%;
     min-width: 0;
 }
 
+header#home .hero-subtitle {
+    display: block !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    min-height: 1.45em;
+}
+
+/* Height- & width-aware container locked to exact 73:100 natural photo proportion */
 .pf-hero-lens-wrap {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.7rem;
-    flex: 0 1 clamp(16rem, 29vw, 24.5rem);
-    width: 100%;
-    max-width: clamp(17rem, 30vw, 25rem);
+    align-items: stretch;
+    gap: 0.55rem;
+    width: clamp(14.5rem, min(28vw, calc(60svh * 0.73)), 23.5rem);
+    max-width: 100%;
     margin-left: auto;
     min-width: 0;
 }
 
 .pf-hero-hud {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 0.45rem;
+    justify-content: space-between;
+    gap: 0.35rem;
     width: 100%;
 }
 
 .pf-hud-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0.42rem 0.85rem;
+    justify-content: center;
+    gap: 0.36rem;
+    min-height: 36px;
+    padding: 0.32rem clamp(0.48rem, 0.85vw, 0.74rem);
     border-radius: var(--pf-radius-pill);
     border: 1px solid var(--pf-panel-border);
     background: var(--pf-panel-bg);
@@ -245,12 +254,20 @@ header#home {
     -webkit-backdrop-filter: blur(12px);
     color: var(--text-primary, #f3eeff);
     font-family: var(--pf-mono);
-    font-size: 0.68rem;
+    font-size: clamp(0.54rem, 0.72vw, 0.65rem);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     transition: transform 0.2s var(--pf-ease), border-color 0.2s var(--pf-ease), background-color 0.2s var(--pf-ease), box-shadow 0.2s var(--pf-ease);
+}
+
+@media (pointer: coarse) {
+    .pf-hud-btn {
+        min-height: 44px;
+    }
 }
 
 .pf-hud-btn:focus-visible,
@@ -285,26 +302,28 @@ footer button.pf-back-to-top:hover * {
 .pf-hud-chip {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
-    padding: 0.25rem 0.68rem;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0.2rem 0.5rem;
     border-radius: var(--pf-radius-pill);
     border: 1px dashed var(--pf-accent-line);
     background: color-mix(in srgb, var(--pf-accent) 9%, transparent);
     color: var(--cp-turquoise-soft, #7ff5e8);
     font-family: var(--pf-mono);
-    font-size: 0.64rem;
+    font-size: clamp(0.5rem, 0.66vw, 0.6rem);
     font-weight: 600;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
     margin-left: auto;
 }
 
-/* Portrait Stage: natural 3:4 portrait aspect ratio matching both g-img.webp & gb-img.png */
+/* Portrait Stage: media box stays exact 73:100 ratio above telemetry footer */
 .pf-lens-stage {
     position: relative;
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    aspect-ratio: 3 / 4;
-    max-height: min(68vh, 500px);
     border-radius: var(--pf-radius-card);
     border: 1px solid color-mix(in srgb, var(--pf-accent) 26%, rgba(157, 77, 255, 0.35));
     background: #05030a;
@@ -321,6 +340,14 @@ footer button.pf-back-to-top:hover * {
     --ly: 42%;
     --lr: 0px;
     transition: border-color 0.3s var(--pf-ease), box-shadow 0.3s var(--pf-ease);
+}
+
+.pf-lens-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 73 / 100;
+    overflow: hidden;
+    background: #05030a;
 }
 
 .pf-lens-stage[data-lens-active="true"] {
@@ -349,17 +376,17 @@ footer button.pf-back-to-top:hover * {
 }
 .pf-tick-tl { top: 10px; left: 10px; border-top: 2px solid var(--pf-accent); border-left: 2px solid var(--pf-accent); }
 .pf-tick-tr { top: 10px; right: 10px; border-top: 2px solid var(--pf-accent); border-right: 2px solid var(--pf-accent); }
-.pf-tick-bl { bottom: 38px; left: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-left: 2px solid var(--pf-accent-gold); }
-.pf-tick-br { bottom: 38px; right: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-right: 2px solid var(--pf-accent-gold); }
+.pf-tick-bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-left: 2px solid var(--pf-accent-gold); }
+.pf-tick-br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--pf-accent-gold); border-right: 2px solid var(--pf-accent-gold); }
 
-/* Both layers share identical 3:4 cover alignment centered on face, shoulders, and chest */
+/* Both layers fill exact 73:100 portrait frame showing face, shoulders & chest clearly */
 .pf-lens-img {
     position: absolute;
     inset: 0;
     width: 100%;
-    height: calc(100% - 32px);
+    height: 100%;
     object-fit: cover;
-    object-position: 50% 42%;
+    object-position: 50% 28%;
     display: block;
     pointer-events: none;
 }
@@ -467,64 +494,139 @@ footer button.pf-back-to-top:hover * {
 }
 
 .pf-lens-footer-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 32px;
-    padding: 0 0.85rem;
+    position: relative;
+    flex-shrink: 0;
+    height: 30px;
+    padding: 0 0.75rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(6, 3, 14, 0.92);
+    gap: 0.4rem;
+    background: rgba(6, 3, 14, 0.96);
     border-top: 1px solid var(--pf-panel-border);
     z-index: 6;
 }
 
-/* Short-height laptops & tablets: ensure full hero stays visible without clipping */
-@media (max-height: 780px) and (min-width: 60.01rem) {
+.pf-lens-footer-bar .pf-mono-label {
+    font-size: clamp(0.55rem, 0.68vw, 0.68rem);
+    white-space: nowrap;
+}
+
+/* Short-height laptops & landscape screens: keep entire hero + portrait crisp above fold */
+@media (max-height: 760px) and (min-width: 48rem) {
     header#home {
-        padding-top: 4.5rem !important;
-        padding-bottom: 1.5rem !important;
+        padding-top: 4.1rem !important;
+        padding-bottom: 1.25rem !important;
     }
     header#home .hero-title {
-        font-size: clamp(2.6rem, 5.4vw, 4.4rem) !important;
-        margin-bottom: 0.4rem !important;
+        font-size: clamp(2.35rem, 5vw, 4.15rem) !important;
+        margin-bottom: 0.35rem !important;
     }
     header#home .hero-subtitle {
-        font-size: clamp(1.1rem, 1.8vw, 1.35rem) !important;
-        margin-bottom: 0.75rem !important;
+        font-size: clamp(1rem, 1.75vw, 1.3rem) !important;
+        margin-bottom: 0.65rem !important;
     }
     header#home .hero-about-tile {
-        padding: 0.85rem 1.1rem !important;
-        margin-bottom: 0.75rem !important;
+        padding: 0.78rem 1.05rem !important;
+        margin-bottom: 0.65rem !important;
     }
     header#home .hero-traits-list {
+        margin-bottom: 0.85rem !important;
+        gap: 0.42rem !important;
+    }
+}
+
+/* Tablet range (768px - 960px): clean side-by-side 2-column hero with fitted portrait */
+@media (min-width: 48rem) and (max-width: 60rem) {
+    header#home {
+        padding: 4.5rem clamp(1.1rem, 3.2vw, 2.2rem) 2rem !important;
+    }
+    .pf-hero-shell {
+        grid-template-columns: minmax(0, 1.25fr) auto;
+        gap: 1.25rem;
+    }
+    header#home .hero-title {
+        font-size: clamp(2.3rem, 5.4vw, 3.2rem) !important;
+        line-height: 1.08 !important;
+    }
+    header#home .hero-subtitle {
+        font-size: clamp(1rem, 2.1vw, 1.2rem) !important;
+        margin-bottom: 0.85rem !important;
+    }
+    header#home .hero-about-tile {
+        padding: 0.85rem 1rem !important;
+        margin-bottom: 0.85rem !important;
+    }
+    header#home .hero-traits-list {
+        gap: 0.42rem !important;
         margin-bottom: 1rem !important;
-        gap: 0.45rem !important;
-    }
-}
-
-@media (max-width: 60rem) {
-    .pf-hero-shell > .header-content {
-        flex: 1 1 100%;
     }
     .pf-hero-lens-wrap {
-        flex: 1 1 100%;
-        margin: 0 auto;
-        max-width: min(100%, 22rem);
-    }
-    .pf-lens-stage {
-        max-height: min(58vh, 420px);
-    }
-}
-
-@media (max-width: 30rem) {
-    .pf-hero-lens-wrap {
-        max-width: min(100%, 19.5rem);
+        width: clamp(14rem, min(33vw, calc(54svh * 0.73)), 19.25rem);
     }
     .pf-hud-chip {
-        margin-left: 0;
+        display: none;
+    }
+}
+
+/* Phones (<= 767px): bring profile portrait cleanly above fold, keep copy & CTA compact */
+@media (max-width: 47.99rem) {
+    header#home {
+        min-height: auto !important;
+        padding: 4.35rem clamp(0.85rem, 3.8vw, 1.35rem) 1.75rem !important;
+    }
+    .pf-hero-shell {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+    .pf-hero-lens-wrap {
+        order: -1;
+        margin: 0 auto;
+        width: min(100%, clamp(11.5rem, min(58vw, calc(39svh * 0.73)), 16.5rem));
+        gap: 0.45rem;
+    }
+    .pf-hero-hud {
+        justify-content: center;
+        gap: 0.35rem;
+    }
+    .pf-hud-chip {
+        display: none;
+    }
+    header#home .hero-kinetic-row {
+        gap: 0.35rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    header#home .hero-title {
+        font-size: clamp(1.85rem, 8.8vw, 2.75rem) !important;
+        line-height: 1.08 !important;
+        margin-bottom: 0.25rem !important;
+    }
+    header#home .hero-subtitle {
+        font-size: clamp(0.92rem, 3.8vw, 1.15rem) !important;
+        margin-bottom: 0.55rem !important;
+    }
+    header#home .hero-about-tile {
+        padding: 0.75rem 0.9rem !important;
+        margin-bottom: 0.6rem !important;
+    }
+    header#home .hero-traits-list {
+        gap: 0.32rem !important;
+        margin-bottom: 0.8rem !important;
+    }
+}
+
+@media (max-width: 24rem) {
+    .pf-hero-lens-wrap {
+        width: min(100%, clamp(9.75rem, min(54vw, calc(34svh * 0.73)), 12.75rem));
+    }
+    .pf-lens-footer-bar {
+        height: 26px;
+        padding: 0 0.45rem;
+        gap: 0.25rem;
+    }
+    .pf-lens-footer-bar .pf-mono-label {
+        font-size: 0.44rem;
+        letter-spacing: 0.03em;
     }
 }
 
@@ -1232,13 +1334,6 @@ footer.pf-control-room {
         padding: 0.4rem 0.55rem !important;
         font-size: 0.85rem !important;
     }
-    .pf-hero-shell > .header-content {
-        flex: 1 1 22rem;
-    }
-    .pf-hero-lens-wrap {
-        flex: 0 1 clamp(16.5rem, 32vw, 22rem);
-        max-width: clamp(16.5rem, 32vw, 22rem);
-    }
 }
 
 @media (max-width: 68rem) {
@@ -1275,23 +1370,12 @@ footer.pf-control-room {
         padding-left: clamp(0.85rem, 3.8vw, 1.4rem) !important;
         padding-right: clamp(0.85rem, 3.8vw, 1.4rem) !important;
     }
-    header#home {
-        padding: 4.5rem clamp(0.85rem, 3.8vw, 1.4rem) 2rem !important;
-    }
-    header#home .hero-title {
-        font-size: clamp(2.15rem, 10.5vw, 3.4rem) !important;
-        line-height: 1.08 !important;
-        overflow-wrap: break-word;
-    }
-    header#home .header-btns {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-    }
+    header#home .cta-button,
     header#home .header-btns .btn,
     #projects .project-link,
     #certificates .view-cert-btn,
-    #secret-desk a#secret-message-btn.message-btn {
+    #secret-desk a#secret-message-btn.message-btn,
+    #creative-lab .bday-start-btn {
         min-height: 44px;
         display: inline-flex;
         align-items: center;
@@ -1299,6 +1383,10 @@ footer.pf-control-room {
     }
     #projects .projects-grid {
         grid-template-columns: 1fr !important;
+    }
+    #projects .torn-paper-sticker {
+        font-size: 0.62rem;
+        padding: 0.24rem 0.65rem;
     }
     #about-me .stats-row {
         display: grid;
@@ -1324,12 +1412,9 @@ footer.pf-control-room {
     #about-me .stats-row {
         grid-template-columns: 1fr;
     }
-    .pf-hero-hud {
-        gap: 0.35rem;
-    }
     .pf-hud-btn {
-        padding: 0.38rem 0.68rem;
-        font-size: 0.62rem;
+        padding: 0.34rem 0.62rem;
+        font-size: 0.58rem;
     }
     .pf-cr-panel.cyber-dock-bar {
         padding: 1.1rem 0.95rem !important;

@@ -112,16 +112,23 @@
         const coordsEl = document.getElementById('pf-lens-coords');
         if (!stage || !effectBtn || !sizeBtn) return;
 
+        const mediaEl = stage.querySelector('.pf-lens-media') || stage;
         const skeletonImg = stage.querySelector('.pf-lens-skeleton');
         if (HERO_ALT_LAYER_SRC && skeletonImg) {
             skeletonImg.src = HERO_ALT_LAYER_SRC;
         }
 
         const SIZES = [
-            { key: 'SMALL', radius: 70 },
-            { key: 'MEDIUM', radius: 104 },
-            { key: 'LARGE', radius: 142 }
+            { key: 'SMALL', ratio: 0.19, min: 42, max: 78 },
+            { key: 'MEDIUM', ratio: 0.28, min: 58, max: 112 },
+            { key: 'LARGE', ratio: 0.38, min: 76, max: 156 }
         ];
+
+        function getActiveRadius() {
+            const w = mediaEl.getBoundingClientRect().width || 340;
+            const spec = SIZES[sizeIdx];
+            return Math.round(Math.max(spec.min, Math.min(spec.max, w * spec.ratio)));
+        }
 
         let effectOn = true;
         let sizeIdx = 1;
@@ -203,11 +210,11 @@
         }
 
         function setPointer(clientX, clientY) {
-            const rect = stage.getBoundingClientRect();
+            const rect = mediaEl.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
             targetX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
             targetY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-            targetR = effectOn && (active || pinned) ? SIZES[sizeIdx].radius : 0;
+            targetR = effectOn && (active || pinned) ? getActiveRadius() : 0;
             schedule();
         }
 
@@ -258,7 +265,7 @@
                 if (pinned) {
                     targetX = 0.5;
                     targetY = 0.42;
-                    targetR = SIZES[sizeIdx].radius;
+                    targetR = getActiveRadius();
                 } else {
                     targetR = 0;
                 }
@@ -283,7 +290,7 @@
             sizeIdx = (sizeIdx + 1) % SIZES.length;
             try { localStorage.setItem('pf_hero_lens_size', SIZES[sizeIdx].key); } catch (e) {}
             if ((active || pinned) && effectOn) {
-                targetR = SIZES[sizeIdx].radius;
+                targetR = getActiveRadius();
                 schedule();
             }
             updateHUD();
