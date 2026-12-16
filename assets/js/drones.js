@@ -16,22 +16,22 @@
 
     // ─── 1. CONSTANTS & CONFIGURATION ───────────────────────────────────────
     const THEME = {
-        crimson: '#FF1E42',
-        crimsonLead: '#FF2A5F',
-        darkPurple: '#5B21B6',
-        purple: '#6D28D9',
-        navyBlue: '#1E3A8A',
-        navyBright: '#2563EB',
-        turquoise: '#19E3D0',
-        cyan: '#00F5D4',
-        bloodRed: '#FF1E42',
-        bloodCrimson: '#E11D48',
-        bloodNeon: '#FF1E42',
+        crimson: '#8B0015',
+        crimsonLead: '#A30820',
+        darkPurple: '#3B0764',
+        purple: '#4C1D95',
+        navyBlue: '#172554',
+        navyBright: '#1E3A8A',
+        turquoise: '#115E59',
+        cyan: '#0D9488',
+        bloodRed: '#991B1B',
+        bloodCrimson: '#7F1D1D',
+        bloodNeon: '#991B1B',
         black: '#07080E',
-        white: '#FFFFFF'
+        white: '#DC2626'
     };
 
-    const PALETTE = [THEME.crimson, THEME.darkPurple, THEME.navyBright, THEME.turquoise];
+    const PALETTE = [THEME.crimson, THEME.bloodRed, THEME.darkPurple, THEME.navyBlue, THEME.turquoise];
 
     const R_MIN = 20;
     const R_MAX = 50;
@@ -88,14 +88,14 @@
     }
 
     function initSprites() {
-        spriteCache.crimsonLead = createRadialSprite('rgba(255, 30, 66, 0.56)', '#FFE4E8', 2.2, 12);
-        spriteCache.crimson = createRadialSprite('rgba(255, 30, 66, 0.50)', '#FFFFFF', 1.85, 10);
-        spriteCache.darkPurple = createRadialSprite('rgba(91, 33, 182, 0.60)', '#EDE9FE', 1.9, 10);
-        spriteCache.navyBlue = createRadialSprite('rgba(30, 58, 138, 0.62)', '#93C5FD', 1.85, 10);
-        spriteCache.turquoise = createRadialSprite('rgba(25, 227, 208, 0.52)', '#FFFFFF', 1.85, 10);
-        spriteCache.sparkWhite = createRadialSprite('rgba(255, 255, 255, 0.85)', '#FFFFFF', 1.3, 5);
-        spriteCache.pulseTurquoise = createRadialSprite('rgba(25, 227, 208, 0.38)', null, 0, 16);
-        spriteCache.pulseCrimson = createRadialSprite('rgba(255, 30, 66, 0.40)', null, 0, 16);
+        spriteCache.crimsonLead = createRadialSprite('rgba(139, 0, 21, 0.72)', '#B91C1C', 2.0, 11);
+        spriteCache.crimson = createRadialSprite('rgba(127, 29, 29, 0.68)', '#991B1B', 1.75, 9.5);
+        spriteCache.darkPurple = createRadialSprite('rgba(59, 7, 100, 0.72)', '#6D28D9', 1.8, 9.5);
+        spriteCache.navyBlue = createRadialSprite('rgba(23, 37, 84, 0.72)', '#1D4ED8', 1.75, 9.5);
+        spriteCache.turquoise = createRadialSprite('rgba(17, 94, 89, 0.62)', '#0F766E', 1.7, 9);
+        spriteCache.sparkWhite = createRadialSprite('rgba(185, 28, 28, 0.75)', '#991B1B', 1.2, 4.5);
+        spriteCache.pulseTurquoise = createRadialSprite('rgba(17, 94, 89, 0.35)', null, 0, 15);
+        spriteCache.pulseCrimson = createRadialSprite('rgba(139, 0, 21, 0.44)', null, 0, 15);
     }
     initSprites();
 
@@ -347,8 +347,8 @@
                 this.vy *= 0.5;
             }
 
-            // Smooth DIM transition: 150ms fade to 0.3 over text, 250ms restore to 1.0
-            const targetOp = (!cursorInWindow) ? 0.60 : (isOverText ? 0.30 : 1.0);
+            // Subtle moody resting opacity so dark blood drones never glare
+            const targetOp = (!cursorInWindow) ? 0.46 : (isOverText ? 0.24 : 0.82);
             const fadeSpeed = (targetOp < this.opacity) ? Math.min(1.0, dt / 0.065) : Math.min(1.0, dt / 0.095);
             this.opacity += (targetOp - this.opacity) * fadeSpeed;
 
@@ -1502,12 +1502,12 @@
                     ctx.lineTo(arc.fork.x2, arc.fork.y2);
                 }
             });
-            ctx.strokeStyle = 'rgba(30, 58, 138, 0.56)';
-            ctx.lineWidth = 4.0;
+            ctx.strokeStyle = 'rgba(23, 37, 84, 0.58)';
+            ctx.lineWidth = 3.8;
             ctx.stroke();
             currentDrawCalls++;
 
-            // Pass B: Intense Dark Purple & Crimson Plasma Inner Field
+            // Pass B: Intense Dark Blood Purple Field
             ctx.beginPath();
             arcs.forEach(arc => {
                 const pts = arc.points;
@@ -1516,12 +1516,12 @@
                     ctx.lineTo(pts[i].x, pts[i].y);
                 }
             });
-            ctx.strokeStyle = 'rgba(91, 33, 182, 0.78)';
-            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = 'rgba(76, 29, 149, 0.72)';
+            ctx.lineWidth = 2.2;
             ctx.stroke();
             currentDrawCalls++;
 
-            // Pass C: Crimson-Turquoise High-Voltage Core
+            // Pass C: Dark Blood-Crimson Vein Core
             ctx.beginPath();
             arcs.forEach(arc => {
                 const pts = arc.points;
@@ -1534,7 +1534,7 @@
                     ctx.lineTo(arc.fork.x2, arc.fork.y2);
                 }
             });
-            ctx.strokeStyle = 'rgba(255, 30, 66, 0.90)';
+            ctx.strokeStyle = 'rgba(163, 8, 32, 0.86)';
             ctx.lineWidth = 1.25;
             ctx.stroke();
             currentDrawCalls++;

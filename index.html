@@ -380,7 +380,7 @@
 
 
 
-        <div class="pf-hero-shell">
+        <div class="pf-hero-shell pf-hero-isolated">
 
         <div class="header-content">
 
@@ -484,50 +484,6 @@
 
 
         </div>
-
-        <aside class="pf-hero-lens-wrap" aria-label="Interactive hero portrait lens">
-            <div class="pf-hero-hud" role="toolbar" aria-label="Hero lens controls">
-                <button type="button" class="pf-hud-btn" id="pf-lens-effect-btn" aria-pressed="true">
-                    <span class="pf-spec-dot" aria-hidden="true"></span>
-                    <span>EFFECT: ON</span>
-                </button>
-                <button type="button" class="pf-hud-btn" id="pf-lens-size-btn" aria-label="Cycle lens cursor size">
-                    <span>CURSOR: MEDIUM</span>
-                </button>
-                <span class="pf-hud-chip" id="pf-lens-mode-chip">LENS // ON</span>
-            </div>
-
-            <div class="pf-lens-stage" id="pf-hero-lens-stage" data-lens-active="false" tabindex="0" role="region" aria-label="Interactive dual-layer portrait preview. Move pointer, touch drag, or press Enter to toggle lens lock.">
-                <div class="pf-lens-media">
-                    <div class="pf-lens-aura" aria-hidden="true"></div>
-                    <span class="pf-tick pf-tick-tl" aria-hidden="true"></span>
-                    <span class="pf-tick pf-tick-tr" aria-hidden="true"></span>
-                    <span class="pf-tick pf-tick-bl" aria-hidden="true"></span>
-                    <span class="pf-tick pf-tick-br" aria-hidden="true"></span>
-
-                    <!-- Bottom Layer: Skeleton Structure (partially revealed on hover) -->
-                    <img src="assets/images/gb-img.png" alt="" class="pf-lens-img pf-lens-skeleton" width="380" height="520" decoding="async" fetchpriority="low" aria-hidden="true">
-
-                    <!-- Top Layer: Original Portrait (gradually lowers opacity on hover) -->
-                    <img src="assets/images/g-img.webp" alt="Yaser Husen — Data Analyst and AI Integration Specialist" class="pf-lens-img pf-lens-top" width="380" height="520" fetchpriority="high" decoding="async">
-
-                    <div class="pf-lens-scanline" aria-hidden="true"></div>
-
-                    <div class="pf-lens-ring" aria-hidden="true">
-                        <span class="pf-lens-ring-tick pf-rt-n"></span>
-                        <span class="pf-lens-ring-tick pf-rt-e"></span>
-                        <span class="pf-lens-ring-tick pf-rt-s"></span>
-                        <span class="pf-lens-ring-tick pf-rt-w"></span>
-                        <span class="pf-lens-ring-tag" id="pf-lens-ring-tag">LENS // ON</span>
-                    </div>
-                </div>
-
-                <div class="pf-lens-footer-bar">
-                    <span class="pf-mono-label">ID: YH-01 // DUAL-LAYER</span>
-                    <span class="pf-mono-label pf-accent-text" id="pf-lens-coords">X:50 Y:50</span>
-                </div>
-            </div>
-        </aside>
 
         </div>
 
@@ -684,6 +640,50 @@
 
 
 
+                <aside class="pf-hero-lens-wrap pf-about-portrait" aria-label="Interactive dual-layer profile portrait">
+                    <div class="pf-hero-hud" role="toolbar" aria-label="Portrait lens controls">
+                        <button type="button" class="pf-hud-btn" id="pf-lens-effect-btn" aria-pressed="true">
+                            <span class="pf-spec-dot" aria-hidden="true"></span>
+                            <span>EFFECT: ON</span>
+                        </button>
+                        <button type="button" class="pf-hud-btn" id="pf-lens-size-btn" aria-label="Cycle lens cursor size">
+                            <span>CURSOR: MEDIUM</span>
+                        </button>
+                        <span class="pf-hud-chip" id="pf-lens-mode-chip">LENS // ON</span>
+                    </div>
+
+                    <div class="pf-lens-stage" id="pf-hero-lens-stage" data-lens-active="false" tabindex="0" role="region" aria-label="Interactive dual-layer portrait preview. Move pointer, touch drag, or press Enter to toggle lens lock.">
+                        <div class="pf-lens-media">
+                            <div class="pf-lens-aura" aria-hidden="true"></div>
+                            <span class="pf-tick pf-tick-tl" aria-hidden="true"></span>
+                            <span class="pf-tick pf-tick-tr" aria-hidden="true"></span>
+                            <span class="pf-tick pf-tick-bl" aria-hidden="true"></span>
+                            <span class="pf-tick pf-tick-br" aria-hidden="true"></span>
+
+                            <!-- Bottom Layer: Skeleton Structure (partially revealed on hover) -->
+                            <img src="assets/images/gb-img.png" alt="" class="pf-lens-img pf-lens-skeleton" width="380" height="520" decoding="async" fetchpriority="low" aria-hidden="true">
+
+                            <!-- Top Layer: Original Portrait (gradually lowers opacity on hover) -->
+                            <img src="assets/images/g-img.webp" alt="Yaser Husen — Data Analyst and AI Integration Specialist" class="pf-lens-img pf-lens-top" width="380" height="520" fetchpriority="high" decoding="async">
+
+                            <div class="pf-lens-scanline" aria-hidden="true"></div>
+
+                            <div class="pf-lens-ring" aria-hidden="true">
+                                <span class="pf-lens-ring-tick pf-rt-n"></span>
+                                <span class="pf-lens-ring-tick pf-rt-e"></span>
+                                <span class="pf-lens-ring-tick pf-rt-s"></span>
+                                <span class="pf-lens-ring-tick pf-rt-w"></span>
+                                <span class="pf-lens-ring-tag" id="pf-lens-ring-tag">LENS // ON</span>
+                            </div>
+                        </div>
+
+                        <div class="pf-lens-footer-bar">
+                            <span class="pf-mono-label">ID: YH-01 // DUAL-LAYER</span>
+                            <span class="pf-mono-label pf-accent-text" id="pf-lens-coords">X:50 Y:50</span>
+                        </div>
+                    </div>
+                </aside>
+
                 <div class="about-visual">
                     <!-- Cyberpunk Terminal IDE -->
                     <div class="code-block-visual" data-drone-type="code-card">
@@ -715,9 +715,7 @@
 <span class="drone-code-line"><span class="code-line-num">10</span><span class="code-punct">];</span></span></code></pre>
                         </div>
                     </div>
-                </div></div>
-
-
+                </div>
 
             </div>
 

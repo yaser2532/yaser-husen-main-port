@@ -1,20 +1,20 @@
 /**
  * DRONES SYSTEM CSS [assets/css/drones.css]
  * Cyberpunk Swarm & Autonomous Construction Drones Stylesheet
- * Palette: Dark Purple #5B21B6 | Crimson Red #FF1E42 | Navy Blue #1E3A8A | Turquoise #19E3D0
+ * Palette: Blood Crimson #8B0015 | Deep Purple #3B0764 | Midnight Navy #172554 | Deep Teal #115E59
  */
 
 :root {
-    --drone-navy: #1E3A8A;
-    --drone-purple: #5B21B6;
-    --drone-turquoise: #19E3D0;
-    --drone-cyan: #00F5D4;
-    --drone-crimson: #FF1E42;
-    --drone-magenta: #FF1E42;
+    --drone-navy: #172554;
+    --drone-purple: #4C1D95;
+    --drone-turquoise: #0D9488;
+    --drone-cyan: #0D9488;
+    --drone-crimson: #8B0015;
+    --drone-magenta: #991B1B;
     --drone-black: #07080E;
 }
 
-/* 1. Full-Viewport Fixed Canvas Overlay */
+/* 1. Full-Viewport Fixed Canvas Overlay (dark bloodish hue shift) */
 #nb-canvas {
     position: fixed;
     top: 0;
@@ -24,6 +24,13 @@
     pointer-events: none;
     z-index: 9999;
     will-change: transform;
+    filter: hue-rotate(-6deg) saturate(1.22) brightness(0.78);
+    animation: pfDroneBloodHue 7.5s ease-in-out infinite;
+}
+
+@keyframes pfDroneBloodHue {
+    0%, 100% { filter: hue-rotate(-12deg) saturate(1.18) brightness(0.80); }
+    50% { filter: hue-rotate(18deg) saturate(1.32) brightness(0.72); }
 }
 
 /* 2. Progressive Enhancement: Pending Elements held out in empty space */
@@ -156,7 +163,7 @@ html:not(.drones-active) .drone-code-line {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #nb-canvas { display: none !important; }
+    #nb-canvas { display: none !important; animation: none !important; }
     html.drones-active [data-drone-state] {
         opacity: 1 !important;
         transform: none !important;
