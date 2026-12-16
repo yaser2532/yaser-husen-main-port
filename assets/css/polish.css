@@ -189,7 +189,7 @@ header#home .overlay {
 header#home {
     min-height: 100svh;
     height: auto !important;
-    padding: clamp(4.25rem, 7.5vh, 5.5rem) clamp(1rem, 4vw, 3.75rem) clamp(1.75rem, 3.5vh, 2.75rem) !important;
+    padding: clamp(5.5rem, 11vh, 7.5rem) clamp(1.1rem, 4.5vw, 4rem) clamp(3rem, 6vh, 4.5rem) !important;
 }
 
 .pf-hero-shell {
@@ -210,23 +210,44 @@ header#home {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    max-width: 62rem;
+    max-width: 64rem;
     gap: 0;
 }
 
 .pf-hero-shell.pf-hero-isolated > .header-content {
     width: 100%;
-    max-width: 56rem;
+    max-width: 58rem;
+}
+
+header#home .hero-kinetic-row {
+    gap: 0.7rem !important;
+    margin-bottom: clamp(1.1rem, 2.4vh, 1.65rem) !important;
 }
 
 header#home .hero-title {
     font-size: clamp(2.15rem, 6.2vw, 5.15rem);
     line-height: 1.06;
+    margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem) !important;
+}
+
+header#home .hero-subtitle {
+    margin-bottom: clamp(1.15rem, 2.6vh, 1.75rem) !important;
 }
 
 header#home .hero-about-tile {
+    padding: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.15rem, 2.6vw, 1.75rem) !important;
+    margin-bottom: clamp(1.15rem, 2.6vh, 1.75rem) !important;
     border-left: 3px solid var(--pf-accent) !important;
     background: linear-gradient(135deg, rgba(16, 9, 32, 0.84), rgba(8, 4, 18, 0.72)) !important;
+}
+
+header#home .hero-traits-list {
+    gap: clamp(0.55rem, 1.2vw, 0.85rem) !important;
+    margin-bottom: clamp(1.35rem, 3vh, 2.1rem) !important;
+}
+
+header#home .hero-actions {
+    margin-top: 0.25rem;
 }
 
 .pf-hero-shell > .header-content {
@@ -615,7 +636,7 @@ footer button.pf-back-to-top:hover * {
 @media (max-width: 47.99rem) {
     header#home {
         min-height: auto !important;
-        padding: 4.5rem clamp(0.85rem, 3.8vw, 1.35rem) 2.25rem !important;
+        padding: 4.85rem clamp(0.95rem, 4vw, 1.5rem) 2.5rem !important;
     }
     .pf-hero-shell {
         grid-template-columns: 1fr;
@@ -640,25 +661,25 @@ footer button.pf-back-to-top:hover * {
         gap: 0.35rem;
     }
     header#home .hero-kinetic-row {
-        gap: 0.35rem !important;
-        margin-bottom: 0.5rem !important;
+        gap: 0.48rem !important;
+        margin-bottom: 0.95rem !important;
     }
     header#home .hero-title {
         font-size: clamp(1.95rem, 9.2vw, 2.85rem) !important;
         line-height: 1.08 !important;
-        margin-bottom: 0.25rem !important;
+        margin-bottom: 0.55rem !important;
     }
     header#home .hero-subtitle {
         font-size: clamp(0.95rem, 3.8vw, 1.15rem) !important;
-        margin-bottom: 0.6rem !important;
+        margin-bottom: 0.95rem !important;
     }
     header#home .hero-about-tile {
-        padding: 0.8rem 0.95rem !important;
-        margin-bottom: 0.65rem !important;
+        padding: 1rem 1.05rem !important;
+        margin-bottom: 1rem !important;
     }
     header#home .hero-traits-list {
-        gap: 0.35rem !important;
-        margin-bottom: 0.85rem !important;
+        gap: 0.48rem !important;
+        margin-bottom: 1.25rem !important;
     }
 }
 

@@ -158,7 +158,7 @@
 
             modalBody.appendChild(textWrap);
 
-            // Footer Actions
+            // Footer Actions (Exit handled by top close button, backdrop click, or Escape)
             modalFooter.innerHTML = '';
             if (linkHref && linkHref !== '#') {
                 const actionBtn = document.createElement('a');
@@ -169,13 +169,7 @@
                 actionBtn.innerHTML = `<span>${linkText || 'Launch Node'}</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>`;
                 modalFooter.appendChild(actionBtn);
             }
-
-            const closeActionBtn = document.createElement('button');
-            closeActionBtn.type = 'button';
-            closeActionBtn.className = 'dock-btn card-popup-dismiss';
-            closeActionBtn.textContent = 'Dismiss';
-            closeActionBtn.addEventListener('click', closeCardModal);
-            modalFooter.appendChild(closeActionBtn);
+            modalFooter.style.display = modalFooter.children.length ? '' : 'none';
 
             // Open Modal
             overlay.classList.add('active');

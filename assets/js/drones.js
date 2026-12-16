@@ -82,6 +82,12 @@
             sCtx.beginPath();
             sCtx.arc(cx, cy, radius, 0, Math.PI * 2);
             sCtx.fill();
+
+            // Tiny pure platinum-white pinpoint at the dead center of each drone
+            sCtx.fillStyle = '#F8FAFC';
+            sCtx.beginPath();
+            sCtx.arc(cx, cy, Math.min(0.75, radius * 0.42), 0, Math.PI * 2);
+            sCtx.fill();
         }
 
         return { canvas: sCanvas, halfSize: d / 2 };

@@ -65,10 +65,15 @@
         }
 
         handleMouseEnter(e) {
+            // Preserve untransformed layout rect so tilted edges never shrink hitbox
+            if (!this.isHovered && !this.el.classList.contains('card-3d-settling')) {
+                this.cachedRect = this.el.getBoundingClientRect();
+            } else if (!this.cachedRect) {
+                this.cachedRect = this.el.getBoundingClientRect();
+            }
             this.isHovered = true;
-            this.cachedRect = this.el.getBoundingClientRect();
-            this.targetTransZ = 48; // Keep entire tilted surface in +Z above parent hit-test plane
-            this.targetScale = 0.974;
+            this.targetTransZ = 54; // Keep entire tilted surface > resting box edges in +Z
+            this.targetScale = 0.992;
             this.el.classList.remove('card-3d-settling');
             this.el.classList.add('card-3d-active');
             this.el.style.setProperty('transition', 'none', 'important');
@@ -76,11 +81,10 @@
         }
 
         handleMouseMove(e) {
-            let rect = this.cachedRect;
-            if (!rect || !rect.width || !rect.height) {
-                rect = this.el.getBoundingClientRect();
-                this.cachedRect = rect;
+            if (!this.cachedRect || !this.cachedRect.width || !this.cachedRect.height) {
+                this.cachedRect = this.el.getBoundingClientRect();
             }
+            const rect = this.cachedRect;
             if (!rect.width || !rect.height) return;
 
             const x = e.clientX - rect.left;
@@ -90,16 +94,16 @@
             const normX = Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1));
             const normY = Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1));
 
-            // Keep corner Z-dip strictly below translateZ(+48px) so edges never clip behind parent
+            // Keep corner Z-dip strictly below translateZ(+54px) without pulling edges inside cursor
             const maxDim = Math.max(400, Math.max(rect.width, rect.height));
-            const MAX_TILT = Math.min(7.2, 3200 / maxDim);
+            const MAX_TILT = Math.min(6.8, 3000 / maxDim);
             this.targetRotX = -normY * MAX_TILT;
             this.targetRotY = normX * MAX_TILT;
 
-            this.targetTransZ = 48;
-            this.targetScale = 0.974;
-            this.targetMoveX = normX * 4.0;
-            this.targetMoveY = normY * 3.0;
+            this.targetTransZ = 54;
+            this.targetScale = 0.992;
+            this.targetMoveX = 0;
+            this.targetMoveY = 0;
 
             // Specular Glare Coordinates
             const glareX = ((normX + 1) / 2 * 100).toFixed(1);
@@ -110,14 +114,13 @@
             this.startLoop();
         }
 
-        handleMouseLeave(e) {
-            // Guard against spurious hit-test leaves while pointer is still well inside the card
-            if (e && typeof e.clientX === 'number' && this.cachedRect && (e.clientX !== 0 || e.clientY !== 0)) {
+        handleMouseLeave(e, force) {
+            // Hysteresis guard: never drop hover on 0-4px bottom/side edge jitter while pointer is on card
+            if (!force && e && typeof e.clientX === 'number' && this.cachedRect && (e.clientX !== 0 || e.clientY !== 0)) {
                 const r = this.cachedRect;
-                const pad = 6;
-                if (e.clientX > r.left + pad && e.clientX < r.right - pad &&
-                    e.clientY > r.top + pad && e.clientY < r.bottom - pad &&
-                    this.el.matches(':hover')) {
+                const edgeBuf = 4;
+                if (e.clientX >= r.left - edgeBuf && e.clientX <= r.right + edgeBuf &&
+                    e.clientY >= r.top - edgeBuf && e.clientY <= r.bottom + edgeBuf) {
                     return;
                 }
             }
@@ -169,12 +172,6 @@
         }
 
         renderFrame(now) {
-            // If cursor left during scroll or DOM shift without firing mouseleave, settle immediately
-            if (this.isHovered && !this.el.matches(':hover')) {
-                this.handleMouseLeave();
-                return;
-            }
-
             const ts = typeof now === 'number' ? now : performance.now();
             const dt = Math.min(0.08, Math.max(0.008, (ts - (this.lastFrameTime || ts)) / 1000));
             this.lastFrameTime = ts;
@@ -203,10 +200,8 @@
                 return;
             }
 
-            // Apply flexible 3D perspective deformation (with !important so scroll-reveal/drone rules cannot lock it)
-            const skewX = (-this.currentRotY * 0.14).toFixed(2);
-            const skewY = (this.currentRotX * 0.10).toFixed(2);
-            const tfVal = `perspective(1200px) translate3d(${this.currentMoveX.toFixed(1)}px, ${this.currentMoveY.toFixed(1)}px, ${this.currentTransZ.toFixed(1)}px) rotateX(${this.currentRotX.toFixed(2)}deg) rotateY(${this.currentRotY.toFixed(2)}deg) skew(${skewX}deg, ${skewY}deg) scale3d(${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)}, 1)`;
+            // Pure 3D perspective + Z elevation without edge-shrinking skew/translation
+            const tfVal = `perspective(1200px) translate3d(0px, 0px, ${this.currentTransZ.toFixed(1)}px) rotateX(${this.currentRotX.toFixed(2)}deg) rotateY(${this.currentRotY.toFixed(2)}deg) scale3d(${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)}, 1)`;
             this.el.style.setProperty('transform', tfVal, 'important');
 
             this.animId = requestAnimationFrame(this.update);
@@ -215,17 +210,30 @@
 
     const activeControllers = [];
 
-    // Keep unhovered cards rock-solid after scroll, tab switch, or focus loss
+    // Keep unhovered cards rock-solid after scroll, edge exit, tab switch, or focus loss
     let globalGuardsBound = false;
     function bindGlobalStabilityGuards() {
         if (globalGuardsBound) return;
         globalGuardsBound = true;
 
+        const checkPointerExit = (e) => {
+            const mx = e.clientX, my = e.clientY;
+            for (let i = 0; i < activeControllers.length; i++) {
+                const ctrl = activeControllers[i];
+                if (!ctrl.isHovered || !ctrl.cachedRect) continue;
+                const r = ctrl.cachedRect;
+                const buf = 6;
+                if (mx < r.left - buf || mx > r.right + buf || my < r.top - buf || my > r.bottom + buf) {
+                    ctrl.handleMouseLeave(e, true);
+                }
+            }
+        };
+
         const settleAllUnhovered = () => {
             for (let i = 0; i < activeControllers.length; i++) {
                 const ctrl = activeControllers[i];
                 if (ctrl.isHovered && !ctrl.el.matches(':hover')) {
-                    ctrl.handleMouseLeave();
+                    ctrl.handleMouseLeave(null, true);
                 } else if (ctrl.isHovered) {
                     ctrl.cachedRect = ctrl.el.getBoundingClientRect();
                 }
@@ -238,6 +246,7 @@
             }
         };
 
+        window.addEventListener('pointermove', checkPointerExit, { passive: true });
         window.addEventListener('scroll', settleAllUnhovered, { passive: true });
         window.addEventListener('blur', resetAll, { passive: true });
         document.addEventListener('visibilitychange', () => {
