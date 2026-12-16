@@ -69,6 +69,7 @@
             this.cachedRect = this.el.getBoundingClientRect();
             this.targetTransZ = 0; // Stay on Z=0 plane to prevent 3D hit-test blinking
             this.targetScale = 1.014;
+            this.el.classList.remove('card-3d-settling');
             this.el.classList.add('card-3d-active');
             this.el.style.setProperty('transition', 'none', 'important');
             this.startLoop();
@@ -110,11 +111,12 @@
 
         handleMouseLeave(e) {
             // Guard against spurious hit-test leaves while pointer is still well inside the card
-            if (e && typeof e.clientX === 'number' && this.cachedRect) {
+            if (e && typeof e.clientX === 'number' && this.cachedRect && (e.clientX !== 0 || e.clientY !== 0)) {
                 const r = this.cachedRect;
-                const pad = 4;
+                const pad = 6;
                 if (e.clientX > r.left + pad && e.clientX < r.right - pad &&
-                    e.clientY > r.top + pad && e.clientY < r.bottom - pad) {
+                    e.clientY > r.top + pad && e.clientY < r.bottom - pad &&
+                    this.el.matches(':hover')) {
                     return;
                 }
             }
@@ -128,7 +130,33 @@
             this.targetScale = 1.0;
 
             this.el.classList.remove('card-3d-active');
+            this.el.classList.add('card-3d-settling');
             this.startLoop();
+        }
+
+        resetToRest() {
+            this.isHovered = false;
+            this.cachedRect = null;
+            this.currentRotX = 0;
+            this.currentRotY = 0;
+            this.currentMoveX = 0;
+            this.currentMoveY = 0;
+            this.currentTransZ = 0;
+            this.currentScale = 1.0;
+            this.targetRotX = 0;
+            this.targetRotY = 0;
+            this.targetMoveX = 0;
+            this.targetMoveY = 0;
+            this.targetTransZ = 0;
+            this.targetScale = 1.0;
+            if (this.animId) {
+                cancelAnimationFrame(this.animId);
+                this.animId = null;
+            }
+            this.el.classList.remove('card-3d-active', 'card-3d-settling');
+            this.el.style.removeProperty('transform');
+            this.el.style.removeProperty('box-shadow');
+            this.el.style.removeProperty('transition');
         }
 
         startLoop() {
@@ -139,8 +167,14 @@
         }
 
         renderFrame() {
+            // If cursor left during scroll or DOM shift without firing mouseleave, settle immediately
+            if (this.isHovered && !this.el.matches(':hover')) {
+                this.handleMouseLeave();
+                return;
+            }
+
             // Spring damping interpolation (smooth physical flex & settling)
-            const lerp = 0.16;
+            const lerp = this.isHovered ? 0.16 : 0.22;
 
             this.currentRotX += (this.targetRotX - this.currentRotX) * lerp;
             this.currentRotY += (this.targetRotY - this.currentRotY) * lerp;
@@ -149,34 +183,63 @@
             this.currentTransZ += (this.targetTransZ - this.currentTransZ) * lerp;
             this.currentScale += (this.targetScale - this.currentScale) * lerp;
 
+            const isSettled = !this.isHovered &&
+                Math.abs(this.currentRotX) < 0.02 &&
+                Math.abs(this.currentRotY) < 0.02 &&
+                Math.abs(this.currentTransZ) < 0.05 &&
+                Math.abs(this.currentMoveX) < 0.03 &&
+                Math.abs(this.currentMoveY) < 0.03 &&
+                Math.abs(this.currentScale - 1.0) < 0.0005;
+
+            if (isSettled) {
+                this.resetToRest();
+                return;
+            }
+
             // Apply flexible 3D perspective deformation (with !important so scroll-reveal/drone rules cannot lock it)
             const skewX = (-this.currentRotY * 0.14).toFixed(2);
             const skewY = (this.currentRotX * 0.10).toFixed(2);
             const tfVal = `perspective(950px) translate3d(${this.currentMoveX.toFixed(1)}px, ${this.currentMoveY.toFixed(1)}px, ${this.currentTransZ.toFixed(1)}px) rotateX(${this.currentRotX.toFixed(2)}deg) rotateY(${this.currentRotY.toFixed(2)}deg) skew(${skewX}deg, ${skewY}deg) scale3d(${this.currentScale.toFixed(3)}, ${this.currentScale.toFixed(3)}, 1)`;
             this.el.style.setProperty('transform', tfVal, 'important');
 
-            const isSettled = !this.isHovered &&
-                Math.abs(this.currentRotX) < 0.25 &&
-                Math.abs(this.currentRotY) < 0.25 &&
-                Math.abs(this.currentTransZ) < 0.4 &&
-                Math.abs(this.currentMoveX) < 0.3 &&
-                Math.abs(this.currentMoveY) < 0.3 &&
-                Math.abs(this.currentScale - 1.0) < 0.004;
-
-            if (isSettled) {
-                this.el.style.removeProperty('transform');
-                this.el.style.removeProperty('box-shadow');
-                this.el.style.removeProperty('transition');
-                this.animId = null;
-            } else {
-                this.animId = requestAnimationFrame(this.update);
-            }
+            this.animId = requestAnimationFrame(this.update);
         }
     }
 
     const activeControllers = [];
 
+    // Keep unhovered cards rock-solid after scroll, tab switch, or focus loss
+    let globalGuardsBound = false;
+    function bindGlobalStabilityGuards() {
+        if (globalGuardsBound) return;
+        globalGuardsBound = true;
+
+        const settleAllUnhovered = () => {
+            for (let i = 0; i < activeControllers.length; i++) {
+                const ctrl = activeControllers[i];
+                if (ctrl.isHovered && !ctrl.el.matches(':hover')) {
+                    ctrl.handleMouseLeave();
+                } else if (ctrl.isHovered) {
+                    ctrl.cachedRect = ctrl.el.getBoundingClientRect();
+                }
+            }
+        };
+
+        const resetAll = () => {
+            for (let i = 0; i < activeControllers.length; i++) {
+                activeControllers[i].resetToRest();
+            }
+        };
+
+        window.addEventListener('scroll', settleAllUnhovered, { passive: true });
+        window.addEventListener('blur', resetAll, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) resetAll();
+        });
+    }
+
     function initCardControllers() {
+        bindGlobalStabilityGuards();
         const cards = document.querySelectorAll(CARD_SELECTOR);
         cards.forEach(card => {
             if (!card._react3DCard) {

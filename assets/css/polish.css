@@ -1145,7 +1145,7 @@ footer.pf-control-room {
 }
 
 /* --------------------------------------------------------------------------
-   9. Card 3D Flex & Center-Hover Stability Safeguards
+   9. Card 3D Flex & Resting/Unhovered Stability Safeguards
    -------------------------------------------------------------------------- */
 /* Keep child 3D planes gentle so pointers never hit Z-gaps at card center */
 .react-3d-card .project-img-container,
@@ -1171,7 +1171,43 @@ footer.pf-control-room {
     transform: none !important;
 }
 
-/* Smooth transition when cards enter/leave hover without blinking */
+/* Rock-solid resting state: once built (or non-animated), unhovered cards stay flat at rest */
+.react-3d-card[data-drone-state="built"]:not(.card-3d-active):not(.card-3d-settling):not(:hover),
+.react-3d-card:not([data-drone-state]):not(.card-3d-active):not(.card-3d-settling):not(:hover) {
+    transform: none !important;
+    will-change: auto !important;
+}
+
+/* Prevent CSS :hover translateY rules from fighting React3DCard inline transforms */
+@media (hover: hover) {
+    .react-3d-card:not(.card-3d-active):not(.card-3d-settling):hover {
+        transform: none !important;
+    }
+}
+
+/* Touch / coarse pointer devices: keep all cards completely stable on tap & scroll */
+@media (hover: none), (pointer: coarse) {
+    .react-3d-card,
+    .project-card,
+    .cert-card,
+    .expertise-card,
+    .stat-card,
+    .glass-card,
+    .bday-card,
+    .code-block-visual,
+    .hero-about-tile,
+    .pf-cr-panel.cyber-dock-bar,
+    .react-3d-card:hover,
+    .project-card:hover,
+    .cert-card:hover,
+    .expertise-card:hover,
+    .glass-card:hover {
+        transform: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* Smooth transition when cards enter/leave hover without blinking or snapping */
 .react-3d-card,
 .project-card,
 .cert-card,
@@ -1180,6 +1216,122 @@ footer.pf-control-room {
     transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease !important;
 }
 
-.react-3d-card.card-3d-active {
+.react-3d-card.card-3d-active,
+.react-3d-card.card-3d-settling {
     transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Overall Responsive Ergonomics Across Desktop, Tablet, and Mobile (320px+)
+   -------------------------------------------------------------------------- */
+@media (min-width: 60.01rem) and (max-width: 76rem) {
+    #navbar .nav-links {
+        gap: clamp(0.45rem, 1.1vw, 1.05rem) !important;
+    }
+    #navbar .nav-links a {
+        padding: 0.4rem 0.55rem !important;
+        font-size: 0.85rem !important;
+    }
+    .pf-hero-shell > .header-content {
+        flex: 1 1 22rem;
+    }
+    .pf-hero-lens-wrap {
+        flex: 0 1 clamp(16.5rem, 32vw, 22rem);
+        max-width: clamp(16.5rem, 32vw, 22rem);
+    }
+}
+
+@media (max-width: 68rem) {
+    #projects .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 1.35rem !important;
+    }
+}
+
+@media (max-width: 60rem) {
+    #about-me .about-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+    #about-me .code-block-visual {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+    #projects .project-filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem;
+    }
+    #projects .filter-btn {
+        min-height: 44px;
+        padding: 0.55rem 0.95rem;
+    }
+}
+
+@media (max-width: 48rem) {
+    .container {
+        width: 100%;
+        padding-left: clamp(0.85rem, 3.8vw, 1.4rem) !important;
+        padding-right: clamp(0.85rem, 3.8vw, 1.4rem) !important;
+    }
+    header#home {
+        padding: 4.5rem clamp(0.85rem, 3.8vw, 1.4rem) 2rem !important;
+    }
+    header#home .hero-title {
+        font-size: clamp(2.15rem, 10.5vw, 3.4rem) !important;
+        line-height: 1.08 !important;
+        overflow-wrap: break-word;
+    }
+    header#home .header-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    header#home .header-btns .btn,
+    #projects .project-link,
+    #certificates .view-cert-btn,
+    #secret-desk a#secret-message-btn.message-btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #projects .projects-grid {
+        grid-template-columns: 1fr !important;
+    }
+    #about-me .stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+    #secret-desk .desk-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    #secret-desk .switch-container {
+        align-self: center;
+    }
+    .pf-cr-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 24rem) {
+    #about-me .stats-row {
+        grid-template-columns: 1fr;
+    }
+    .pf-hero-hud {
+        gap: 0.35rem;
+    }
+    .pf-hud-btn {
+        padding: 0.38rem 0.68rem;
+        font-size: 0.62rem;
+    }
+    .pf-cr-panel.cyber-dock-bar {
+        padding: 1.1rem 0.95rem !important;
+    }
 }
