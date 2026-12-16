@@ -42,13 +42,13 @@
         'CODE', 'PRE', 'BLOCKQUOTE', 'STRONG', 'EM', 'B', 'I'
     ]);
 
-    const BAND_TOP = 0.05;   // 5% viewport height
-    const BAND_BOTTOM = 0.85; // 85% viewport height: elements enter comfortable visual field before extraction
+    const BAND_TOP = 0.02;   // 2% viewport height
+    const BAND_BOTTOM = 0.96; // 96% viewport height: reveal promptly as elements enter screen
     const SCROLL_VELOCITY_LIMIT = 1800; // px/s (fluid, avoids accidental triggers)
-    const SCROLL_SETTLE_MS = 30;       // ms (crisp responsive settle)
-    const SECTION_DWELL_MS = 95;       // ms (fast, cinematic section lock)
-    const isMobile = window.innerWidth < 768;
-    const MAX_ACTIVE_CREWS = isMobile ? 4 : 6;        // Fast parallel extraction so content reveals effortlessly
+    const isMobile = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(hover: none)').matches);
+    const SCROLL_SETTLE_MS = isMobile ? 0 : 25;       // ms (instant settle on mobile touch scroll)
+    const SECTION_DWELL_MS = isMobile ? 0 : 75;       // ms (zero dwell block on mobile)
+    const MAX_ACTIVE_CREWS = isMobile ? 12 : 6;       // Extract visible mobile elements concurrently so nothing stays invisible
     const DRONE_COUNT = isMobile ? 10 : 16;
     const CREW_SIZE = 3;
     const MAX_BURST_DRONES = isMobile ? 12 : 20;
@@ -789,7 +789,7 @@
             sectionMap[secId] = secInfo;
 
             const cardSelector = '.project-card, .cert-card, .expertise-card, .stat-card, .glass-card, .bday-card, .profile-card-wrapper, .cyber-dock-bar, .onboard-card, .hero-details-container';
-            const rawElements = Array.from(secEl.querySelectorAll('h1, h2, h3, .section-title, .section-tag, p, .section-desc, .about-text p, .project-card, .cert-card, .expertise-card, .stat-card, .cta-button, .filter-btn, .message-btn, .code-block-visual, .stats-row, .dock-actions-col')).filter(el => {
+            const rawElements = Array.from(secEl.querySelectorAll('h1, h2, h3, .section-title, .section-tag, p, .section-desc, .about-text p, .project-card, .cert-card, .expertise-card, .stat-card, .cta-button, .filter-btn, .message-btn, .code-block-visual')).filter(el => {
                 if (el.matches(cardSelector)) return true;
                 if (el.parentElement && el.parentElement.closest(cardSelector)) return false;
                 return true;
@@ -969,13 +969,13 @@
                     continue;
                 }
 
-                // In-view graceful watchdog: ensure elements in viewport are never left invisible
+                // In-view graceful watchdog: ensure mobile/desktop elements in viewport appear promptly
                 if (item.state === 'pending') {
-                    const inView = (r.top < viewH * 0.95 && r.bottom > 10);
+                    const inView = (r.top < viewH * 0.98 && r.bottom > 0);
                     if (inView) {
                         if (!item.firstVisibleTime) {
                             item.firstVisibleTime = now;
-                        } else if (now - item.firstVisibleTime > 650) {
+                        } else if (now - item.firstVisibleTime > (isMobile ? 180 : 480)) {
                             finishElementInstantly(item);
                             continue;
                         }

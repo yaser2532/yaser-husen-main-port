@@ -212,7 +212,7 @@ header#home {
     height: auto !important;
     justify-content: flex-start !important;
     align-items: flex-start !important;
-    padding: clamp(4rem, 6vh, 4.65rem) clamp(1rem, 2.8vw, 2.75rem) clamp(2.5rem, 5vh, 4rem) clamp(1rem, 2.6vw, 2.25rem) !important;
+    padding: clamp(4.75rem, 7.5vh, 5.75rem) clamp(1.1rem, 3vw, 2.75rem) clamp(2.5rem, 5vh, 4rem) clamp(1.1rem, 2.8vw, 2.4rem) !important;
 }
 
 .pf-hero-shell {
@@ -227,7 +227,7 @@ header#home {
     z-index: 2;
 }
 
-/* Isolated Hero pinned cleanly toward left edge right below navbar */
+/* Isolated Hero pinned cleanly toward left edge with comfortable padding */
 .pf-hero-shell.pf-hero-isolated {
     display: flex;
     flex-direction: column;
@@ -242,6 +242,7 @@ header#home {
 .pf-hero-shell.pf-hero-isolated > .header-content {
     width: 100%;
     max-width: 66rem;
+    padding: clamp(0.65rem, 1.8vw, 1.25rem) clamp(0.45rem, 1.5vw, 1.25rem) !important;
     align-items: flex-start;
     text-align: left;
 }
@@ -254,15 +255,15 @@ header#home .hero-kinetic-row {
 header#home .hero-sticker-badge,
 header#home .hero-clock-pill,
 header#home .hero-spec-stamp {
-    padding: 0.38rem 0.85rem !important;
+    padding: 0.42rem 0.9rem !important;
 }
 
-/* Make [AGENTIC_V4.2] badge crisp smoke-white & high contrast */
+/* Muted lower-opacity smoke-white for [AGENTIC_V4.2] */
 header#home .hero-spec-stamp {
-    color: #f1f5f9 !important;
-    border: 1px dashed rgba(241, 245, 249, 0.72) !important;
-    background: rgba(241, 245, 249, 0.14) !important;
-    opacity: 1 !important;
+    color: rgba(226, 232, 240, 0.78) !important;
+    border: 1px dashed rgba(226, 232, 240, 0.36) !important;
+    background: rgba(241, 245, 249, 0.06) !important;
+    opacity: 0.62 !important;
 }
 
 header#home .hero-title {
@@ -638,7 +639,7 @@ footer button.pf-back-to-top:hover * {
 @media (max-height: 760px) and (min-width: 48rem) {
     header#home {
         min-height: 100svh !important;
-        padding-top: 3.95rem !important;
+        padding-top: 4.6rem !important;
         padding-bottom: 1.5rem !important;
     }
     header#home .hero-kinetic-row {
@@ -666,7 +667,7 @@ footer button.pf-back-to-top:hover * {
 @media (min-width: 48rem) and (max-width: 60rem) {
     header#home {
         min-height: 100svh !important;
-        padding: 4.1rem clamp(1.1rem, 3vw, 2rem) 2.25rem !important;
+        padding: 4.7rem clamp(1.1rem, 3vw, 2rem) 2.25rem !important;
     }
     header#home .hero-title {
         font-size: clamp(2.4rem, 5.8vw, 3.5rem) !important;
@@ -696,7 +697,10 @@ footer button.pf-back-to-top:hover * {
 @media (max-width: 47.99rem) {
     header#home {
         min-height: 100svh !important;
-        padding: 3.95rem clamp(0.9rem, 3.8vw, 1.4rem) 1.75rem !important;
+        padding: 4.35rem clamp(0.95rem, 3.8vw, 1.4rem) 1.75rem !important;
+    }
+    .pf-hero-shell.pf-hero-isolated > .header-content {
+        padding: 0.45rem 0.35rem !important;
     }
     .pf-hero-shell {
         grid-template-columns: 1fr;
