@@ -889,17 +889,23 @@
     }
 
     function initGeometryObserver() {
-        if (!('IntersectionObserver' in window)) return;
+        if (!('IntersectionObserver' in window)) {
+            if (isMobile) revealAllInstantly();
+            return;
+        }
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 const item = entry.target._droneItem;
                 if (item && entry.isIntersecting) {
-                    // Batched pre-measurement ONLY, never to reveal
+                    // Batched pre-measurement; on mobile immediately ensure element is built so nothing hides on scroll
                     item.precomputedGeom = computeTractorGeometry(item);
+                    if (isMobile && item.state !== 'built') {
+                        finishElementInstantly(item);
+                    }
                 }
             });
         }, {
-            rootMargin: '120px 0px 120px 0px'
+            rootMargin: isMobile ? '220px 0px 220px 0px' : '120px 0px 120px 0px'
         });
 
         elementList.forEach(item => {
