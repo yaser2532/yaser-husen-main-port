@@ -7450,7 +7450,7 @@ footer.cyber-dock-footer, footer {
 
         linear-gradient(180deg, rgba(3, 1, 8, 0.75) 0%, rgba(4, 2, 10, 0.68) 50%, rgba(2, 1, 6, 0.80) 100%),
 
-        url('../images/galaxy_bg.jpg') !important;
+        url('../images/galaxy_bg.webp') !important;
 
     background-size: cover !important;
 
