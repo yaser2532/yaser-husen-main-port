@@ -569,63 +569,66 @@ footer button.pf-back-to-top:hover * {
     }
 }
 
-/* Phones (<= 767px): bring profile portrait cleanly above fold, keep copy & CTA compact */
+/* Phones (<= 767px): hero name/content FIRST, followed downward by responsive portrait */
 @media (max-width: 47.99rem) {
     header#home {
         min-height: auto !important;
-        padding: 4.35rem clamp(0.85rem, 3.8vw, 1.35rem) 1.75rem !important;
+        padding: 4.5rem clamp(0.85rem, 3.8vw, 1.35rem) 2rem !important;
     }
     .pf-hero-shell {
         grid-template-columns: 1fr;
-        gap: 0.9rem;
+        gap: 1.25rem;
     }
     .pf-hero-lens-wrap {
-        order: -1;
-        margin: 0 auto;
-        width: min(100%, clamp(11.5rem, min(58vw, calc(39svh * 0.73)), 16.5rem));
-        gap: 0.45rem;
+        order: 2;
+        margin: 0.25rem auto 0;
+        width: min(100%, clamp(13.5rem, 68vw, 19.5rem));
+        gap: 0.5rem;
     }
     .pf-hero-hud {
-        justify-content: center;
+        justify-content: space-between;
         gap: 0.35rem;
-    }
-    .pf-hud-chip {
-        display: none;
     }
     header#home .hero-kinetic-row {
         gap: 0.35rem !important;
         margin-bottom: 0.5rem !important;
     }
     header#home .hero-title {
-        font-size: clamp(1.85rem, 8.8vw, 2.75rem) !important;
+        font-size: clamp(1.95rem, 9.2vw, 2.85rem) !important;
         line-height: 1.08 !important;
         margin-bottom: 0.25rem !important;
     }
     header#home .hero-subtitle {
-        font-size: clamp(0.92rem, 3.8vw, 1.15rem) !important;
-        margin-bottom: 0.55rem !important;
-    }
-    header#home .hero-about-tile {
-        padding: 0.75rem 0.9rem !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.15rem) !important;
         margin-bottom: 0.6rem !important;
     }
+    header#home .hero-about-tile {
+        padding: 0.8rem 0.95rem !important;
+        margin-bottom: 0.65rem !important;
+    }
     header#home .hero-traits-list {
-        gap: 0.32rem !important;
-        margin-bottom: 0.8rem !important;
+        gap: 0.35rem !important;
+        margin-bottom: 0.85rem !important;
     }
 }
 
 @media (max-width: 24rem) {
     .pf-hero-lens-wrap {
-        width: min(100%, clamp(9.75rem, min(54vw, calc(34svh * 0.73)), 12.75rem));
+        width: min(100%, clamp(11.5rem, 74vw, 15.5rem));
+    }
+    .pf-hud-chip {
+        display: none;
+    }
+    .pf-hero-hud {
+        justify-content: center;
     }
     .pf-lens-footer-bar {
         height: 26px;
-        padding: 0 0.45rem;
+        padding: 0 0.5rem;
         gap: 0.25rem;
     }
     .pf-lens-footer-bar .pf-mono-label {
-        font-size: 0.44rem;
+        font-size: 0.48rem;
         letter-spacing: 0.03em;
     }
 }
@@ -983,10 +986,10 @@ footer button.pf-back-to-top:hover * {
 }
 
 /* --------------------------------------------------------------------------
-   8. Control Room Footer with Original Cyber-Dock Vibes & 3D Tilt (#contact)
+   8. Compact Control Room Footer with Defined Route Navigation (#contact)
    -------------------------------------------------------------------------- */
 footer.pf-control-room {
-    padding: 3rem 0 2.5rem !important;
+    padding: 2rem 0 1.65rem !important;
     background: transparent !important;
     border-top: none !important;
     perspective: 1200px;
@@ -997,19 +1000,19 @@ footer.pf-control-room {
     max-width: 75rem !important;
     width: 100% !important;
     margin: 0 auto;
-    border-radius: 1.5rem !important;
-    background: rgba(14, 7, 26, 0.76) !important;
+    border-radius: 1.35rem !important;
+    background: rgba(14, 7, 26, 0.78) !important;
     border: 1px solid rgba(157, 77, 255, 0.34) !important;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.65), 0 0 1.4rem rgba(157, 77, 255, 0.16);
-    padding: clamp(1.35rem, 3vw, 2.2rem) !important;
+    padding: clamp(1rem, 2.2vw, 1.55rem) !important;
 }
 
 .pf-cr-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 0.85fr) minmax(0, 1.35fr);
-    gap: clamp(1.5rem, 3vw, 2.4rem);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1.1fr) minmax(0, 1.25fr);
+    gap: clamp(1rem, 2.2vw, 1.65rem);
     align-items: start;
 }
 
@@ -1017,7 +1020,7 @@ footer.pf-control-room {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.6rem;
 }
 
 .pf-cr-brand-top {
@@ -1028,19 +1031,19 @@ footer.pf-control-room {
 }
 
 .pf-cr-tagline {
-    font-size: 0.92rem;
-    line-height: 1.55;
+    font-size: 0.85rem;
+    line-height: 1.48;
     color: var(--text-secondary, #cfc6e6);
 }
 
 .pf-cr-brand .dock-status-indicator {
     align-self: flex-start;
-    padding: 0.35rem 0.8rem;
+    padding: 0.28rem 0.7rem;
 }
 
 .pf-cr-telemetry {
-    padding: 1.05rem 1.15rem;
-    border-radius: 16px;
+    padding: 0.85rem 0.95rem;
+    border-radius: 14px;
     border: 1px solid rgba(25, 227, 208, 0.28);
     background: linear-gradient(155deg, rgba(22, 11, 42, 0.82), rgba(8, 4, 18, 0.88));
     box-shadow: 0 0 24px rgba(157, 77, 255, 0.14);
@@ -1055,14 +1058,14 @@ footer.pf-control-room {
 .pf-cr-hero-stat {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    padding: 0.35rem 0 0.75rem;
+    gap: 0.1rem;
+    padding: 0.25rem 0 0.55rem;
     border-bottom: 1px solid var(--pf-panel-border);
 }
 
 .pf-cr-stat-val {
     font-family: var(--pf-mono);
-    font-size: clamp(1.85rem, 3vw, 2.35rem);
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
     font-weight: 800;
     line-height: 1.05;
     color: var(--pf-accent);
@@ -1072,7 +1075,7 @@ footer.pf-control-room {
 .pf-cr-kv {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.35rem;
 }
 
 .pf-cr-kv-row {
@@ -1080,7 +1083,7 @@ footer.pf-control-room {
     align-items: center;
     justify-content: space-between;
     font-family: var(--pf-mono);
-    font-size: 0.74rem;
+    font-size: 0.7rem;
 }
 
 .pf-cr-kv-row dt {
@@ -1095,52 +1098,67 @@ footer.pf-control-room {
 
 .pf-cr-col-title {
     color: var(--pf-accent);
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.1rem;
 }
 
+/* Unique compact 2-column HUD route matrix */
 .pf-cr-nav-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.38rem;
+}
+
+.pf-cr-nav-list li {
+    min-width: 0;
 }
 
 .pf-cr-nav-list a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 36px;
-    font-size: 0.88rem;
-    font-weight: 500;
+    gap: 0.42rem;
+    width: 100%;
+    min-height: 34px;
+    font-size: 0.78rem;
+    font-weight: 600;
     color: var(--text-secondary, #cfc6e6);
-    border-radius: 8px;
-    padding: 0.25rem 0.45rem;
+    border-radius: 9px;
+    border: 1px solid rgba(157, 77, 255, 0.22);
+    background: rgba(255, 255, 255, 0.025);
+    padding: 0.25rem 0.55rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s var(--pf-ease), border-color 0.2s var(--pf-ease), background-color 0.2s var(--pf-ease), transform 0.2s var(--pf-ease);
 }
 
 .pf-cr-nav-list a:hover {
     color: #ffffff;
+    border-color: var(--pf-accent);
     background: var(--pf-accent-soft);
-    transform: translateX(3px);
+    transform: translateY(-1px);
 }
 
 .pf-cr-num {
     font-family: var(--pf-mono);
-    font-size: 0.72rem;
+    font-size: 0.66rem;
+    font-weight: 700;
     color: var(--pf-accent);
+    flex-shrink: 0;
 }
 
 .pf-cr-links-grid {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.42rem;
 }
 
 .pf-footer-link-card {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 44px;
-    padding: 0.55rem 0.85rem;
-    border-radius: 12px;
+    gap: 0.65rem;
+    min-height: 38px;
+    padding: 0.42rem 0.72rem;
+    border-radius: 10px;
     border: 1px solid rgba(157, 77, 255, 0.25);
     background: rgba(255, 255, 255, 0.03);
     color: var(--text-primary, #f3eeff);
@@ -1150,13 +1168,13 @@ footer.pf-control-room {
 .pf-footer-link-card:hover {
     border-color: var(--pf-accent);
     background: var(--pf-accent-soft);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .pf-footer-link-card > i:first-child {
-    font-size: 1rem;
+    font-size: 0.92rem;
     color: var(--pf-accent);
-    width: 1.25rem;
+    width: 1.15rem;
     text-align: center;
 }
 
@@ -1167,14 +1185,14 @@ footer.pf-control-room {
 }
 
 .pf-link-meta strong {
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 
 .pf-link-meta small {
     font-family: var(--pf-mono);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     color: var(--text-muted, #8a7fa8);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1183,44 +1201,53 @@ footer.pf-control-room {
 
 .pf-link-arr {
     margin-left: auto;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     color: var(--text-muted, #8a7fa8);
 }
 
 .pf-cr-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-top: 0.25rem;
+    gap: 0.42rem;
+    margin-top: 0.1rem;
 }
 
 .pf-cr-actions .dock-btn {
-    min-height: 44px;
+    min-height: 38px;
+    padding: 0.35rem 0.75rem;
+}
+
+@media (pointer: coarse) {
+    .pf-footer-link-card,
+    .pf-cr-actions .dock-btn,
+    .pf-cr-nav-list a {
+        min-height: 44px;
+    }
 }
 
 .pf-cr-bottom {
-    margin-top: 1.65rem;
-    padding-top: 1.1rem;
+    margin-top: 1.15rem;
+    padding-top: 0.8rem;
     border-top: 1px solid rgba(157, 77, 255, 0.24);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.8rem;
     flex-wrap: wrap;
 }
 
 .pf-back-to-top {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0.45rem 1rem;
+    gap: 0.4rem;
+    min-height: 38px;
+    padding: 0.35rem 0.9rem;
     border-radius: var(--pf-radius-pill);
     border: 1px solid var(--pf-accent-line);
     background: var(--pf-accent-soft);
     color: var(--pf-accent);
     font-family: var(--pf-mono);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     cursor: pointer;
@@ -1241,6 +1268,9 @@ footer.pf-control-room {
     .pf-cr-telemetry { order: 2; }
     .pf-cr-nav { order: 3; }
     .pf-cr-channels { order: 4; }
+    .pf-cr-nav-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .pf-cr-nav-list a {
         min-height: 44px;
     }

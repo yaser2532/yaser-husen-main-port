@@ -78,6 +78,7 @@
 
 
 
+    <link rel="preload" as="image" href="assets/images/g-img.webp" fetchpriority="high">
     <title>Yaser Husen | Data Analyst & AI Integration Specialist</title>
 
 
@@ -299,11 +300,11 @@
 
 
 
-                <li><a href="#profile-expertise" class="nav-link">Expertise</a></li>
-
-
-
                 <li><a href="#about-me" class="nav-link">About</a></li>
+
+
+
+                <li><a href="#profile-expertise" class="nav-link">Expertise</a></li>
 
 
 
@@ -505,10 +506,10 @@
                     <span class="pf-tick pf-tick-br" aria-hidden="true"></span>
 
                     <!-- Bottom Layer: Skeleton Structure (partially revealed on hover) -->
-                    <img src="assets/images/gb-img.png" alt="" class="pf-lens-img pf-lens-skeleton" width="380" height="520" decoding="async" aria-hidden="true">
+                    <img src="assets/images/gb-img.png" alt="" class="pf-lens-img pf-lens-skeleton" width="380" height="520" decoding="async" fetchpriority="low" aria-hidden="true">
 
                     <!-- Top Layer: Original Portrait (gradually lowers opacity on hover) -->
-                    <img src="assets/images/g-img.webp" alt="Yaser Husen — Data Analyst and AI Integration Specialist" class="pf-lens-img pf-lens-top" width="380" height="520" decoding="async">
+                    <img src="assets/images/g-img.webp" alt="Yaser Husen — Data Analyst and AI Integration Specialist" class="pf-lens-img pf-lens-top" width="380" height="520" fetchpriority="high" decoding="async">
 
                     <div class="pf-lens-scanline" aria-hidden="true"></div>
 
@@ -545,6 +546,188 @@
     <main class="page-body-content">
 
 
+
+    <!-- About Me Section -->
+
+
+
+    <section id="about-me" class="section-padding">
+
+
+
+        <div class="container">
+
+
+
+            <div class="section-header">
+
+
+
+                <h2 class="section-title">About Me</h2>
+
+
+
+            </div>
+
+
+
+            <div class="about-grid">
+
+
+
+                <div class="about-text scroll-reveal fade-left">
+
+
+
+                    <p>
+
+
+
+                        I am a forward-thinking developer leveraging the cutting edge of Artificial Intelligence to
+
+
+
+                        build robust software solutions. My workflow is optimized through a symbiotic relationship with
+
+
+
+                        Large Language Models, allowing me to deliver high-quality code at exceptional speeds which is
+
+
+
+                        as reliable as it is efficient.
+
+
+
+                    </p>
+
+
+
+                    <p>
+
+
+
+                        Beyond data and artificial intelligence, I craft user experiences that feel alive. Combining
+
+
+
+                        aesthetics with clean structural layout, I build high-performance components using vanilla JS
+
+
+
+                        and CSS to ensure top lighthouse scores and SEO-friendly indexability.
+
+
+
+                    </p>
+
+
+
+                    <!-- Quick Stats -->
+                    <div class="stats-row">
+
+
+
+                        <div class="stat-card glass-card">
+
+
+
+                            <h4 class="stat-number" data-target="99">0%</h4>
+
+
+
+                            <p class="stat-label">Lighthouse UX Score</p>
+
+
+
+                        </div>
+
+
+
+                        <div class="stat-card glass-card">
+
+
+
+                            <h4 class="stat-number" data-target="45">0+</h4>
+
+
+
+                            <p class="stat-label">SQL Schema Queries</p>
+
+
+
+                        </div>
+
+
+
+                        <div class="stat-card glass-card">
+
+
+
+                            <h4 class="stat-number" data-target="25">0+</h4>
+
+
+
+                            <p class="stat-label">AI Agents Built</p>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="about-visual">
+                    <!-- Cyberpunk Terminal IDE -->
+                    <div class="code-block-visual" data-drone-type="code-card">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot dot-close"></span>
+                                <span class="dot dot-minimize"></span>
+                                <span class="dot dot-expand"></span>
+                            </div>
+                            <div class="terminal-title">
+                                <span class="terminal-icon">⚡</span>
+                                <span class="terminal-filename">skills.matrix.ts</span>
+                            </div>
+                            <div class="terminal-badge">
+                                <span class="pulse-indicator"></span>
+                                <span class="badge-text">v2.6_ACTIVE</span>
+                            </div>
+                        </div>
+                        <div class="terminal-body">
+                            <pre class="terminal-pre"><code><span class="drone-code-line"><span class="code-line-num">01</span><span class="code-kw">const</span> <span class="code-var">skills</span> <span class="code-op">=</span> <span class="code-punct">[</span></span>
+<span class="drone-code-line"><span class="code-line-num">02</span>  <span class="code-str">'Bilingual / Native-level English'</span><span class="code-punct">,</span></span>
+<span class="drone-code-line"><span class="code-line-num">03</span>  <span class="code-str">'Python &amp; JavaScript'</span><span class="code-punct">,</span></span>
+<span class="drone-code-line"><span class="code-line-num">04</span>  <span class="code-str">'Data Analysis &amp; Advanced SQL'</span><span class="code-punct">,</span></span>
+<span class="drone-code-line"><span class="code-line-num">05</span>  <span class="code-str">'Full-Stack Web Development'</span><span class="code-punct">,</span></span>
+<span class="drone-code-line"><span class="code-line-num">06</span>  <span class="code-str">'Autonomous Agentic Architecture'</span><span class="code-punct">,</span></span>
+<span class="drone-code-line"><span class="code-line-num">07</span>  <span class="code-str">'Vertex AI &amp; Gemini Live API'</span><span class="code-punct">,</span></span>
+<span class="drone-code-line"><span class="code-line-num">08</span>  <span class="code-str">'LLM Fine-Tuning &amp; RAG Pipelines'</span><span class="code-punct">,</span></span>
+<span class="drone-code-line"><span class="code-line-num">09</span>  <span class="code-str">'High-Performance Cloud Infrastructure'</span></span>
+<span class="drone-code-line"><span class="code-line-num">10</span><span class="code-punct">];</span></span></code></pre>
+                        </div>
+                    </div>
+                </div></div>
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+    </section>
 
     <!-- Profile & Detailed Expertise Section -->
 
@@ -779,188 +962,6 @@
     </section>
 
 
-
-    <!-- About Me Section -->
-
-
-
-    <section id="about-me" class="section-padding">
-
-
-
-        <div class="container">
-
-
-
-            <div class="section-header">
-
-
-
-                <h2 class="section-title">About Me</h2>
-
-
-
-            </div>
-
-
-
-            <div class="about-grid">
-
-
-
-                <div class="about-text scroll-reveal fade-left">
-
-
-
-                    <p>
-
-
-
-                        I am a forward-thinking developer leveraging the cutting edge of Artificial Intelligence to
-
-
-
-                        build robust software solutions. My workflow is optimized through a symbiotic relationship with
-
-
-
-                        Large Language Models, allowing me to deliver high-quality code at exceptional speeds which is
-
-
-
-                        as reliable as it is efficient.
-
-
-
-                    </p>
-
-
-
-                    <p>
-
-
-
-                        Beyond data and artificial intelligence, I craft user experiences that feel alive. Combining
-
-
-
-                        aesthetics with clean structural layout, I build high-performance components using vanilla JS
-
-
-
-                        and CSS to ensure top lighthouse scores and SEO-friendly indexability.
-
-
-
-                    </p>
-
-
-
-                    <!-- Quick Stats -->
-                    <div class="stats-row">
-
-
-
-                        <div class="stat-card glass-card">
-
-
-
-                            <h4 class="stat-number" data-target="99">0%</h4>
-
-
-
-                            <p class="stat-label">Lighthouse UX Score</p>
-
-
-
-                        </div>
-
-
-
-                        <div class="stat-card glass-card">
-
-
-
-                            <h4 class="stat-number" data-target="45">0+</h4>
-
-
-
-                            <p class="stat-label">SQL Schema Queries</p>
-
-
-
-                        </div>
-
-
-
-                        <div class="stat-card glass-card">
-
-
-
-                            <h4 class="stat-number" data-target="25">0+</h4>
-
-
-
-                            <p class="stat-label">AI Agents Built</p>
-
-
-
-                        </div>
-
-
-
-                    </div>
-
-
-
-                </div>
-
-
-
-                <div class="about-visual">
-                    <!-- Cyberpunk Terminal IDE -->
-                    <div class="code-block-visual" data-drone-type="code-card">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="dot dot-close"></span>
-                                <span class="dot dot-minimize"></span>
-                                <span class="dot dot-expand"></span>
-                            </div>
-                            <div class="terminal-title">
-                                <span class="terminal-icon">⚡</span>
-                                <span class="terminal-filename">skills.matrix.ts</span>
-                            </div>
-                            <div class="terminal-badge">
-                                <span class="pulse-indicator"></span>
-                                <span class="badge-text">v2.6_ACTIVE</span>
-                            </div>
-                        </div>
-                        <div class="terminal-body">
-                            <pre class="terminal-pre"><code><span class="drone-code-line"><span class="code-line-num">01</span><span class="code-kw">const</span> <span class="code-var">skills</span> <span class="code-op">=</span> <span class="code-punct">[</span></span>
-<span class="drone-code-line"><span class="code-line-num">02</span>  <span class="code-str">'Bilingual / Native-level English'</span><span class="code-punct">,</span></span>
-<span class="drone-code-line"><span class="code-line-num">03</span>  <span class="code-str">'Python &amp; JavaScript'</span><span class="code-punct">,</span></span>
-<span class="drone-code-line"><span class="code-line-num">04</span>  <span class="code-str">'Data Analysis &amp; Advanced SQL'</span><span class="code-punct">,</span></span>
-<span class="drone-code-line"><span class="code-line-num">05</span>  <span class="code-str">'Full-Stack Web Development'</span><span class="code-punct">,</span></span>
-<span class="drone-code-line"><span class="code-line-num">06</span>  <span class="code-str">'Autonomous Agentic Architecture'</span><span class="code-punct">,</span></span>
-<span class="drone-code-line"><span class="code-line-num">07</span>  <span class="code-str">'Vertex AI &amp; Gemini Live API'</span><span class="code-punct">,</span></span>
-<span class="drone-code-line"><span class="code-line-num">08</span>  <span class="code-str">'LLM Fine-Tuning &amp; RAG Pipelines'</span><span class="code-punct">,</span></span>
-<span class="drone-code-line"><span class="code-line-num">09</span>  <span class="code-str">'High-Performance Cloud Infrastructure'</span></span>
-<span class="drone-code-line"><span class="code-line-num">10</span><span class="code-punct">];</span></span></code></pre>
-                        </div>
-                    </div>
-                </div></div>
-
-
-
-            </div>
-
-
-
-
-
-        </div>
-
-    </section>
 
     <!-- Projects Section -->
 
@@ -2600,8 +2601,8 @@
                         <h3 class="pf-mono-label pf-cr-col-title">NAVIGATION</h3>
                         <ul class="pf-cr-nav-list">
                             <li><a href="#home"><span class="pf-cr-num">/01</span> Home</a></li>
-                            <li><a href="#profile-expertise"><span class="pf-cr-num">/02</span> Expertise</a></li>
-                            <li><a href="#about-me"><span class="pf-cr-num">/03</span> About</a></li>
+                            <li><a href="#about-me"><span class="pf-cr-num">/02</span> About</a></li>
+                            <li><a href="#profile-expertise"><span class="pf-cr-num">/03</span> Expertise</a></li>
                             <li><a href="#projects"><span class="pf-cr-num">/04</span> Projects</a></li>
                             <li><a href="#creative-lab"><span class="pf-cr-num">/05</span> Creative Lab</a></li>
                             <li><a href="#certificates"><span class="pf-cr-num">/06</span> Certificates</a></li>

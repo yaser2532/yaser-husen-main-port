@@ -16,22 +16,25 @@
 
     // ─── 1. CONSTANTS & CONFIGURATION ───────────────────────────────────────
     const THEME = {
-        gold: '#FBBF24',
-        goldLead: '#FDE047',
-        purple: '#8B5CF6',
-        turquoise: '#00F5D4',
+        crimson: '#FF1E42',
+        crimsonLead: '#FF2A5F',
+        darkPurple: '#5B21B6',
+        purple: '#6D28D9',
+        navyBlue: '#1E3A8A',
+        navyBright: '#2563EB',
+        turquoise: '#19E3D0',
         cyan: '#00F5D4',
-        bloodRed: '#FF2A5F',
+        bloodRed: '#FF1E42',
         bloodCrimson: '#E11D48',
-        bloodNeon: '#FF2A5F',
+        bloodNeon: '#FF1E42',
         black: '#07080E',
         white: '#FFFFFF'
     };
 
-    const PALETTE = [THEME.cyan, THEME.purple, THEME.bloodNeon, THEME.gold];
+    const PALETTE = [THEME.crimson, THEME.darkPurple, THEME.navyBright, THEME.turquoise];
 
-    const R_MIN = 18;
-    const R_MAX = 46;
+    const R_MIN = 20;
+    const R_MAX = 50;
 
     const READABLE_TAGS = new Set([
         'A', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'LABEL',
@@ -43,10 +46,10 @@
     const BAND_BOTTOM = 0.85; // 85% viewport height: elements enter comfortable visual field before extraction
     const SCROLL_VELOCITY_LIMIT = 1800; // px/s (fluid, avoids accidental triggers)
     const SCROLL_SETTLE_MS = 30;       // ms (crisp responsive settle)
-    const SECTION_DWELL_MS = 120;      // ms (responsive section recognition)
+    const SECTION_DWELL_MS = 95;       // ms (fast, cinematic section lock)
     const isMobile = window.innerWidth < 768;
-    const MAX_ACTIVE_CREWS = isMobile ? 3 : 5;        // Faster multi-squad extraction so cards never linger invisible
-    const DRONE_COUNT = isMobile ? 8 : 12;
+    const MAX_ACTIVE_CREWS = isMobile ? 4 : 6;        // Fast parallel extraction so content reveals effortlessly
+    const DRONE_COUNT = isMobile ? 10 : 16;
     const CREW_SIZE = 3;
     const MAX_BURST_DRONES = isMobile ? 12 : 20;
 
@@ -85,14 +88,14 @@
     }
 
     function initSprites() {
-        spriteCache.goldLead = createRadialSprite('rgba(255, 215, 0, 0.45)', '#FFFFFF', 2.2, 11);
-        spriteCache.gold = createRadialSprite('rgba(245, 197, 66, 0.40)', '#FFFFFF', 1.8, 9);
-        spriteCache.purple = createRadialSprite('rgba(139, 61, 255, 0.45)', '#FFFFFF', 1.8, 9);
-        spriteCache.turquoise = createRadialSprite('rgba(25, 227, 209, 0.45)', '#FFFFFF', 1.8, 9);
-        spriteCache.crimson = createRadialSprite('rgba(255, 30, 66, 0.45)', '#FFFFFF', 1.8, 9);
+        spriteCache.crimsonLead = createRadialSprite('rgba(255, 30, 66, 0.56)', '#FFE4E8', 2.2, 12);
+        spriteCache.crimson = createRadialSprite('rgba(255, 30, 66, 0.50)', '#FFFFFF', 1.85, 10);
+        spriteCache.darkPurple = createRadialSprite('rgba(91, 33, 182, 0.60)', '#EDE9FE', 1.9, 10);
+        spriteCache.navyBlue = createRadialSprite('rgba(30, 58, 138, 0.62)', '#93C5FD', 1.85, 10);
+        spriteCache.turquoise = createRadialSprite('rgba(25, 227, 208, 0.52)', '#FFFFFF', 1.85, 10);
         spriteCache.sparkWhite = createRadialSprite('rgba(255, 255, 255, 0.85)', '#FFFFFF', 1.3, 5);
-        spriteCache.pulseTurquoise = createRadialSprite('rgba(25, 227, 209, 0.35)', null, 0, 16);
-        spriteCache.pulseGold = createRadialSprite('rgba(245, 197, 66, 0.35)', null, 0, 16);
+        spriteCache.pulseTurquoise = createRadialSprite('rgba(25, 227, 208, 0.38)', null, 0, 16);
+        spriteCache.pulseCrimson = createRadialSprite('rgba(255, 30, 66, 0.40)', null, 0, 16);
     }
     initSprites();
 
@@ -158,9 +161,10 @@
         if (distMoved > 1.2) {
             lastCursorMoveTime = performance.now();
         }
-        if (distMoved > 28 && performance.now() - lastSonarPingTime > 400) {
+        if (distMoved > 24 && performance.now() - lastSonarPingTime > 320) {
             lastSonarPingTime = performance.now();
-            emitPulseRing(e.clientX, e.clientY, THEME.cyan, 24, 250);
+            const pingColor = Math.random() > 0.45 ? THEME.crimson : THEME.turquoise;
+            emitPulseRing(e.clientX, e.clientY, pingColor, 26, 260);
         }
         targetCursorX = e.clientX;
         targetCursorY = e.clientY;
@@ -245,7 +249,8 @@
             this.isLead = false;
             this.color = PALETTE[id % PALETTE.length];
             this.size = IRREGULAR_SIZES[id % IRREGULAR_SIZES.length];
-            this.spriteKey = (id % 3 === 0) ? 'gold' : ((id % 3 === 1) ? 'purple' : 'turquoise');
+            const SPRITE_KEYS = ['crimson', 'darkPurple', 'navyBlue', 'turquoise'];
+            this.spriteKey = SPRITE_KEYS[id % SPRITE_KEYS.length];
 
             // Multi-frequency oscillators
             this.wanderFreq1 = 0.0022 + (id * 0.00063) % 0.0028;
@@ -301,16 +306,18 @@
 
         updateFollow(now, dt) {
             this.orbitAngle += this.orbitSpeed * this.orbitDir * dt;
-            const wanderX = Math.sin(now * this.wanderFreq1 + this.noisePhase) * 11
+            const shellScale = (this.id % 2 === 0) ? 0.78 : 1.16;
+            const wanderX = Math.sin(now * this.wanderFreq1 + this.noisePhase) * 12
                           + Math.cos(now * this.wanderFreq2 + this.id * 1.3) * 6
                           + Math.sin(now * this.wanderFreq3 + this.id) * 4;
-            const wanderY = Math.cos(now * this.wanderFreq2 + this.noisePhase) * 11
+            const wanderY = Math.cos(now * this.wanderFreq2 + this.noisePhase) * 10
                           + Math.sin(now * this.wanderFreq1 + this.id * 1.7) * 6
                           + Math.cos(now * this.wanderFreq3 + this.id) * 4;
 
-            const dynamicR = R_MIN + (R_MAX - R_MIN) * (0.35 + 0.45 * Math.sin(now * 0.0016 + this.id * 2.3));
-            const desiredX = cursorX + Math.cos(this.orbitAngle) * dynamicR + wanderX;
-            const desiredY = cursorY + Math.sin(this.orbitAngle) * dynamicR + wanderY;
+            const dynamicR = R_MIN + (R_MAX - R_MIN) * (0.32 + 0.48 * Math.sin(now * 0.0018 + this.id * 2.1));
+            const precess = Math.sin(now * 0.0008 + this.id) * 0.35;
+            const desiredX = cursorX + Math.cos(this.orbitAngle + precess) * dynamicR * shellScale + wanderX;
+            const desiredY = cursorY + Math.sin(this.orbitAngle - precess) * dynamicR * (2 - shellScale) * 0.88 + wanderY;
 
             if (now - this.lastDartTime > this.nextDartInterval) {
                 this.lastDartTime = now;
@@ -421,7 +428,7 @@
                     this.activeMission = null;
                     this.resetTrail();
                     // Subtle re-entry pulse on rejoining swarm
-                    emitPulseRing(this.x, this.y, THEME.gold, 12, 180);
+                    emitPulseRing(this.x, this.y, this.color || THEME.darkPurple, 14, 200);
                 }
             }
         }
@@ -448,8 +455,12 @@
             ctx.globalAlpha = this.opacity;
 
             // Pre-rendered radial glow sprite (Zero per-frame allocations)
-            let sKey = this.isLead ? 'goldLead' : (this.state === 'DISPATCH' ? (this.crewIndex === 0 ? 'goldLead' : 'purple') : this.spriteKey);
-            const sprite = spriteCache[sKey] || spriteCache.gold;
+            let sKey = this.isLead
+                ? 'crimsonLead'
+                : (this.state === 'DISPATCH'
+                    ? (this.crewIndex === 1 ? 'darkPurple' : 'navyBlue')
+                    : this.spriteKey);
+            const sprite = spriteCache[sKey] || spriteCache.darkPurple;
             const sizeScale = (this.size || 1.8) / 1.8;
 
             ctx.translate(this.x, this.y);
@@ -681,7 +692,7 @@
 
     function emitPlasmaSparks(x, y, count = 3) {
         let spawned = 0;
-        const plasmaColors = [THEME.cyan, THEME.gold, '#FF1E42', '#FFFFFF'];
+        const plasmaColors = [THEME.turquoise, THEME.crimson, THEME.darkPurple, THEME.navyBright];
         for (let i = 0; i < MAX_SPARKS && spawned < count; i++) {
             const s = sparkPool[i];
             if (!s.active) {
@@ -733,8 +744,8 @@
     // ─── 8. ELEMENT REGISTRATION & INTERSECTIONOBSERVER PRE-MEASURE ─────────
     const SECTION_ORDER = [
         'home',
-        'profile-expertise',
         'about-me',
+        'profile-expertise',
         'projects',
         'creative-lab',
         'certificates',
@@ -1083,13 +1094,14 @@
         const initScrollY = window.scrollY || window.pageYOffset;
         const initScrollX = window.scrollX || window.pageXOffset;
 
-        // Visible flight: 280ms ribbon stream before tractor lock (+0.15s cinematic delay)
-        const HIVE_PULSE_MS = 60;
-        const FLIGHT_TIME_MS = 280;
+        // Visible cinematic choreography: cursor condensation -> curved ribbon flight -> tractor pull
+        const HIVE_PULSE_MS = 75;
+        const FLIGHT_TIME_MS = 310;
         const totalFlightDuration = HIVE_PULSE_MS + FLIGHT_TIME_MS;
 
-        // Hive pulse condensation at cursor
-        emitPulseRing(cursorX, cursorY, THEME.gold, 32, 200);
+        // Dual-hue crimson & dark purple Hive Pulse at cursor
+        emitPulseRing(cursorX, cursorY, THEME.crimson, 36, 220);
+        emitPulseRing(cursorX, cursorY, THEME.darkPurple, 24, 180);
 
         const mission = {
             item,
@@ -1132,8 +1144,9 @@
                 }
 
                 // Snap HUD brackets and quantum welding contact flare
-                this.anchors.forEach(a => {
-                    emitPulseRing(a.x, a.y, THEME.gold, 26, 260);
+                this.anchors.forEach((a, aIdx) => {
+                    const ringCol = (aIdx % 2 === 0) ? THEME.crimson : THEME.turquoise;
+                    emitPulseRing(a.x, a.y, ringCol, 28, 280);
                     emitPlasmaSparks(a.x, a.y, 4);
                 });
             }
@@ -1207,15 +1220,15 @@
                     item.el.style.opacity = easeP.toFixed(3);
                     item.el.style.clipPath = `polygon(0 0, ${(easeP * 100).toFixed(1)}% 0, ${(easeP * 100).toFixed(1)}% 100%, 0 100%)`;
                 } else if (item.type === 'card') {
-                    // Cards: Authentic 3D Gen-Z holographic corner pull-out with depth and spring
+                    // Cards: Cinematic 3D holographic corner pull-out with deep Z-emergence
                     const springEase = easeOutBack(progress);
                     const easeP = easeOutQuart(progress);
-                    const zDepth = (-54 * (1 - easeP)).toFixed(1);
-                    const rotX = (8.5 * (1 - easeP)).toFixed(2);
-                    const offsetY = (30 * (1 - easeP)).toFixed(1);
-                    const scale = (0.955 + 0.045 * springEase).toFixed(3);
-                    item.el.style.transform = `perspective(1000px) translate3d(0, ${offsetY}px, ${zDepth}px) rotateX(${rotX}deg) scale(${scale})`;
-                    item.el.style.opacity = Math.min(1.0, 0.2 + easeP * 0.8).toFixed(3);
+                    const zDepth = (-64 * (1 - easeP)).toFixed(1);
+                    const rotX = (9.5 * (1 - easeP)).toFixed(2);
+                    const offsetY = (34 * (1 - easeP)).toFixed(1);
+                    const scale = (0.94 + 0.06 * springEase).toFixed(3);
+                    item.el.style.transform = `perspective(1100px) translate3d(0, ${offsetY}px, ${zDepth}px) rotateX(${rotX}deg) scale(${scale})`;
+                    item.el.style.opacity = Math.min(1.0, 0.16 + easeP * 0.84).toFixed(3);
                 } else if (item.type === 'button') {
                     // Buttons: 3D forward pop-up snap
                     const easeP = easeOutQuart(progress);
@@ -1298,11 +1311,11 @@
             });
         }
 
-        // Placement sparks & pulse
+        // Placement sparks & multi-chromatic cinematic pulse
         const r = item.el.getBoundingClientRect();
-        emitSparks(r.left + 14, r.top + 10, 8, THEME.gold);
+        emitSparks(r.left + 14, r.top + 10, 8, THEME.crimson);
         emitSparks(r.right - 14, r.top + 10, 8, THEME.turquoise);
-        emitPulseRing(r.left + r.width * 0.5, r.top + r.height * 0.5, THEME.cyan, 34, 260);
+        emitPulseRing(r.left + r.width * 0.5, r.top + r.height * 0.5, THEME.darkPurple, 40, 280);
     }
 
     function finishElementInstantly(item) {
@@ -1489,12 +1502,12 @@
                     ctx.lineTo(arc.fork.x2, arc.fork.y2);
                 }
             });
-            ctx.strokeStyle = 'rgba(0, 245, 212, 0.45)';
-            ctx.lineWidth = 3.6;
+            ctx.strokeStyle = 'rgba(30, 58, 138, 0.56)';
+            ctx.lineWidth = 4.0;
             ctx.stroke();
             currentDrawCalls++;
 
-            // Pass B: Intense Resonant Violet Inner Field
+            // Pass B: Intense Dark Purple & Crimson Plasma Inner Field
             ctx.beginPath();
             arcs.forEach(arc => {
                 const pts = arc.points;
@@ -1503,12 +1516,12 @@
                     ctx.lineTo(pts[i].x, pts[i].y);
                 }
             });
-            ctx.strokeStyle = 'rgba(139, 92, 246, 0.70)';
-            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = 'rgba(91, 33, 182, 0.78)';
+            ctx.lineWidth = 2.4;
             ctx.stroke();
             currentDrawCalls++;
 
-            // Pass C: Pure Blazing White Electric Core (High-voltage discharge line)
+            // Pass C: Crimson-Turquoise High-Voltage Core
             ctx.beginPath();
             arcs.forEach(arc => {
                 const pts = arc.points;
@@ -1521,8 +1534,8 @@
                     ctx.lineTo(arc.fork.x2, arc.fork.y2);
                 }
             });
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
-            ctx.lineWidth = 1.2;
+            ctx.strokeStyle = 'rgba(255, 30, 66, 0.90)';
+            ctx.lineWidth = 1.25;
             ctx.stroke();
             currentDrawCalls++;
 
@@ -1560,7 +1573,7 @@
             ctx.arc(s.x, s.y, s.isPlasma ? 1.6 : 1.2, 0, Math.PI * 2);
         }
         if (sparkCount > 0) {
-            ctx.fillStyle = THEME.gold;
+            ctx.fillStyle = THEME.crimson;
             ctx.fill();
             currentDrawCalls++;
         }

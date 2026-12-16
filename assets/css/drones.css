@@ -1,15 +1,16 @@
 /**
  * DRONES SYSTEM CSS [assets/css/drones.css]
  * Cyberpunk Swarm & Autonomous Construction Drones Stylesheet
- * Palette: Gold #F5C542 | Purple #8B3DFF | Turquoise #19E3D1 | Black #07060B
+ * Palette: Dark Purple #5B21B6 | Crimson Red #FF1E42 | Navy Blue #1E3A8A | Turquoise #19E3D0
  */
 
 :root {
-    --drone-gold: #FBBF24;
-    --drone-purple: #8B5CF6;
-    --drone-turquoise: #00F5D4;
+    --drone-navy: #1E3A8A;
+    --drone-purple: #5B21B6;
+    --drone-turquoise: #19E3D0;
     --drone-cyan: #00F5D4;
-    --drone-magenta: #FF2A5F;
+    --drone-crimson: #FF1E42;
+    --drone-magenta: #FF1E42;
     --drone-black: #07080E;
 }
 
@@ -65,11 +66,11 @@ html.drones-active [data-drone-state="built"] {
 
 @keyframes droneRgbImpact {
     0% {
-        filter: drop-shadow(-2px 0 0 var(--drone-turquoise)) drop-shadow(2px 0 0 var(--drone-gold));
+        filter: drop-shadow(-2px 0 0 var(--drone-turquoise)) drop-shadow(2px 0 0 var(--drone-crimson));
         transform: translate3d(-1.5px, 0, 0);
     }
     50% {
-        filter: drop-shadow(2px -1px 0 var(--drone-purple)) drop-shadow(-2px 1px 0 #FF1E42) brightness(1.25);
+        filter: drop-shadow(2px -1px 0 var(--drone-purple)) drop-shadow(-2px 1px 0 var(--drone-navy)) brightness(1.25);
         transform: translate3d(1.5px, -1px, 0);
     }
     100% {
@@ -129,12 +130,17 @@ html:not(.drones-active) .drone-code-line {
     background: transparent !important;
 }
 
+#about-me,
 #profile-expertise {
     position: relative;
-    padding-top: 5rem;
     background: transparent !important;
 }
 
+#about-me {
+    padding-top: 3.75rem;
+}
+
+#about-me::before,
 #profile-expertise::before {
     display: none !important;
 }
