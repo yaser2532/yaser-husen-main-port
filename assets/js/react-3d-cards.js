@@ -73,7 +73,7 @@
             }
             this.isHovered = true;
             this.targetTransZ = 54; // Keep entire tilted surface > resting box edges in +Z
-            this.targetScale = 0.992;
+            this.targetScale = 1.0;
             this.el.classList.remove('card-3d-settling');
             this.el.classList.add('card-3d-active');
             this.el.style.setProperty('transition', 'none', 'important');
@@ -101,7 +101,7 @@
             this.targetRotY = normX * MAX_TILT;
 
             this.targetTransZ = 54;
-            this.targetScale = 0.992;
+            this.targetScale = 1.0;
             this.targetMoveX = 0;
             this.targetMoveY = 0;
 
@@ -188,12 +188,12 @@
             this.currentScale += (this.targetScale - this.currentScale) * lerp;
 
             const isSettled = !this.isHovered &&
-                Math.abs(this.currentRotX) < 0.04 &&
-                Math.abs(this.currentRotY) < 0.04 &&
-                Math.abs(this.currentTransZ) < 0.05 &&
-                Math.abs(this.currentMoveX) < 0.04 &&
-                Math.abs(this.currentMoveY) < 0.04 &&
-                Math.abs(this.currentScale - 1.0) < 0.0006;
+                Math.abs(this.currentRotX) < 0.06 &&
+                Math.abs(this.currentRotY) < 0.06 &&
+                Math.abs(this.currentTransZ) < 0.35 &&
+                Math.abs(this.currentMoveX) < 0.06 &&
+                Math.abs(this.currentMoveY) < 0.06 &&
+                Math.abs(this.currentScale - 1.0) < 0.001;
 
             if (isSettled) {
                 this.resetToRest();
