@@ -139,11 +139,54 @@
     box-shadow: none !important;
 }
 
+#navbar .nav-links a:hover:not(.nav-drawer-resume-btn),
+#navbar .nav-links a:focus-visible:not(.nav-drawer-resume-btn),
+#navbar .nav-links a.active:hover:not(.nav-drawer-resume-btn),
+#navbar .nav-links a.nav-link:hover:not(.nav-drawer-resume-btn) {
+    color: #f4f7ff !important;
+    -webkit-text-fill-color: #f4f7ff !important;
+    background: transparent !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    filter: none !important;
+    text-shadow:
+        -2px 0 0 rgba(0, 245, 212, 0.95),
+        2px 0 0 rgba(255, 42, 133, 0.95),
+        0 0 14px rgba(139, 92, 246, 0.85),
+        0 0 24px rgba(0, 245, 212, 0.45) !important;
+    animation: navLinkGlitch 0.28s steps(2) infinite !important;
+}
+
+#navbar .nav-links a.nav-drawer-resume-btn:hover,
+#navbar .nav-links a.nav-drawer-resume-btn:hover *,
+#navbar .nav-resume-btn:hover,
+#navbar .nav-resume-btn:hover *,
+#navbar .nav-sound-btn:hover,
+#navbar .nav-sound-btn:hover * {
+    color: #f4f7ff !important;
+    -webkit-text-fill-color: #f4f7ff !important;
+    text-shadow:
+        -1.5px 0 0 rgba(0, 245, 212, 0.95),
+        1.5px 0 0 rgba(255, 42, 133, 0.95),
+        0 0 12px rgba(139, 92, 246, 0.85) !important;
+}
+
+#navbar .nav-resume-btn:hover,
+#navbar .nav-sound-btn:hover {
+    background: linear-gradient(135deg, rgba(16, 10, 34, 0.94) 0%, rgba(30, 14, 58, 0.94) 100%) !important;
+    border-color: #00F5D4 !important;
+    box-shadow:
+        -2px 0 0 rgba(0, 245, 212, 0.85),
+        2px 0 0 rgba(255, 42, 133, 0.85),
+        0 0 20px rgba(0, 245, 212, 0.45) !important;
+}
+
 #navbar .nav-links a.active:not(:hover) {
     background: transparent !important;
     border-color: transparent !important;
     box-shadow: none !important;
     color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
 }
 
 #navbar .nav-links a.active::before {
